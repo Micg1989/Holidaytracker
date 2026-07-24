@@ -1,0 +1,3782 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annual Leave Tracker — Arrow Motor Company</title>
+  <meta name="description" content="Annual leave tracker for Arrow Motor Company.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLQogIFBMQUNFSE9MREVSIExPR08g4oCUIHJlcGxhY2UgdGhpcyBmaWxlIHdpdGggdGhlIHJlYWwgQXJyb3cgTW90b3IgQ29tcGFueSBsb2dvLgoKICBJdCBpcyBkcmF3biBpbiBgY3VycmVudENvbG9yYCBzbyBpdCBwaWNrcyB1cCB0aGUgaGVhZGVyIHRleHQgY29sb3VyIGF1dG9tYXRpY2FsbHkuCiAgQSByZWFsIGxvZ28gZmlsZSAoU1ZHIG9yIFBORykgY2FuIHNpbXBseSBvdmVyd3JpdGUgdGhpcyBvbmU7IGl0IGlzIGRpc3BsYXllZCBhdCA0MHB4CiAgdGFsbCwgc28gYSB3aWRlIGxhbmRzY2FwZSBtYXJrIHdvcmtzIGJlc3QuIElmIHRoZSBmaWxlIGlzIG1pc3Npbmcgb3IgZmFpbHMgdG8gbG9hZCwKICB0aGUgYXBwIGZhbGxzIGJhY2sgdG8gc2hvd2luZyB0aGUgY29tcGFueSBuYW1lIGFzIHRleHQuCi0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDIwMCA0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcnJvdyBNb3RvciBDb21wYW55Ij4KICA8ZyBmaWxsPSJjdXJyZW50Q29sb3IiPgogICAgPCEtLSBDaGV2cm9uIG1hcmsgLS0+CiAgICA8cGF0aCBkPSJNNCAyMCBMMTggNiBMMjYgNiBMMTIgMjAgTDI2IDM0IEwxOCAzNCBaIi8+CiAgICA8cGF0aCBkPSJNMjIgMjAgTDM2IDYgTDQ0IDYgTDMwIDIwIEw0NCAzNCBMMzYgMzQgWiIgb3BhY2l0eT0iMC41NSIvPgogIDwvZz4KICA8dGV4dCB4PSI1NCIgeT0iMTgiIGZpbGw9ImN1cnJlbnRDb2xvciIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVJST1c8L3RleHQ+CiAgPHRleHQgeD0iNTQiIHk9IjMyIiBmaWxsPSJjdXJyZW50Q29sb3IiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9IjUwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgb3BhY2l0eT0iMC44Ij5NT1RPUiBDT01QQU5ZPC90ZXh0Pgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+/* ==========================================================================
+   BRAND THEME — this is the only file you need to edit to re-skin the tracker.
+   ==========================================================================
+
+   Every colour, font and radius in the app comes from a variable defined here.
+   No other stylesheet contains a raw colour value, so changing the palette below
+   changes the whole app consistently.
+
+   TO APPLY THE ARROW MOTOR COMPANY BRANDING:
+
+   1. Replace the three brand colours under "Brand palette" with Arrow's hex codes.
+      --brand-primary is used for the header, primary buttons, links and the active
+      nav tab, so it should be the main brand colour. --brand-accent is used sparingly
+      for highlights. If the primary colour is light, set --brand-on-primary to a dark
+      value so text stays readable on top of it.
+
+   2. Drop the logo into assets/logo.svg (or logo.png and update the src in index.html).
+      It is displayed at 40px tall; a wide landscape logo works best. If the file is
+      missing the app falls back to showing the company name as text, so nothing breaks.
+
+   3. Optionally set --font-sans if the brand uses a specific typeface. Web fonts are
+      not loaded from a CDN, so either self-host the font file in assets/ or pick from
+      fonts already on the machine.
+
+   The current values are a deliberately neutral slate-and-blue set chosen not to clash
+   with whatever the real colours turn out to be.
+   ========================================================================== */
+
+:root {
+  /* --- Brand palette ------------------------------------------------------ */
+  --brand-primary: #1f3a5f;
+  --brand-primary-hover: #2c4f7c;
+  --brand-on-primary: #ffffff;
+  --brand-accent: #c8102e;
+  --brand-accent-hover: #a50d26;
+
+  /* --- Typography --------------------------------------------------------- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* --- Neutrals and surfaces ---------------------------------------------- */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f5;
+  --surface-hover: #f7f9fc;
+  --border: #d8dee7;
+  --border-strong: #b6c0ce;
+  --ink: #16202e;
+  --ink-muted: #5a6779;
+  --ink-faint: #8794a5;
+
+  /* --- Status ------------------------------------------------------------- */
+  --ok: #17743f;
+  --ok-bg: #e6f4ec;
+  --warn: #8a5a00;
+  --warn-bg: #fdf3e0;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+
+  /* --- Leave type colours ------------------------------------------------- */
+  /* Chosen to stay distinguishable for the most common forms of colour blindness:
+     blue / amber / grey / teal / purple rather than a red-green pairing. */
+  --leave-annual: #2f6fb5;
+  --leave-annual-soft: #dcebf9;
+  --leave-sick: #c2792a;
+  --leave-sick-soft: #fbeedb;
+  --leave-unpaid: #6b7280;
+  --leave-unpaid-soft: #e8eaee;
+  --leave-toil: #2a8a80;
+  --leave-toil-soft: #ddf0ee;
+  --leave-other: #7c5cbf;
+  --leave-other-soft: #eae3f8;
+
+  /* --- Calendar shading --------------------------------------------------- */
+  --weekend-bg: #eceff4;
+  --holiday-bg: #fdf3e0;
+  --holiday-ink: #8a5a00;
+  --today-outline: var(--brand-accent);
+
+  /* --- Shape and depth ---------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgb(16 32 46 / 8%);
+  --shadow: 0 2px 8px rgb(16 32 46 / 10%);
+  --shadow-lg: 0 12px 32px rgb(16 32 46 / 18%);
+  --focus-ring: 0 0 0 3px rgb(47 111 181 / 40%);
+}
+
+/* Dark mode is derived from the same variable names, so it re-skins along with
+   everything else. Only the neutrals and soft fills change; the brand colours are
+   lightened slightly so they stay legible on a dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-primary: #2c4f7c;
+    --brand-primary-hover: #37628f;
+    --brand-accent: #e8536c;
+    --brand-accent-hover: #f2708a;
+
+    --bg: #11161d;
+    --surface: #1a212b;
+    --surface-sunken: #222b37;
+    --surface-hover: #232d3a;
+    --border: #2f3a49;
+    --border-strong: #44526580;
+    --ink: #e7ecf3;
+    --ink-muted: #a3b0c2;
+    --ink-faint: #7a8798;
+
+    --ok: #5cc98b;
+    --ok-bg: #16311f;
+    --warn: #e3b25c;
+    --warn-bg: #33280f;
+    --danger: #f08279;
+    --danger-bg: #3a1b18;
+
+    --leave-annual: #5b9bdd;
+    --leave-annual-soft: #1c2f44;
+    --leave-sick: #dda45c;
+    --leave-sick-soft: #3a2c15;
+    --leave-unpaid: #97a2b3;
+    --leave-unpaid-soft: #2a313b;
+    --leave-toil: #4fb5aa;
+    --leave-toil-soft: #12332f;
+    --leave-other: #a58ee0;
+    --leave-other-soft: #2a2340;
+
+    --weekend-bg: #1f2732;
+    --holiday-bg: #33280f;
+    --holiday-ink: #e3b25c;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow: 0 2px 8px rgb(0 0 0 / 45%);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 55%);
+  }
+}
+
+/* Layout and components. Every colour here comes from assets/theme.css — if you find
+   yourself typing a hex code in this file, add a variable to the theme instead. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* --- App shell ----------------------------------------------------------- */
+
+.app-header {
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.brand-logo { height: 40px; width: auto; max-width: 200px; display: block; }
+.brand-text { min-width: 0; }
+.brand-name { font-size: var(--text-lg); font-weight: 650; letter-spacing: -0.01em; }
+.brand-sub { font-size: var(--text-xs); opacity: 0.75; }
+
+.header-spacer { flex: 1 1 auto; }
+
+.year-picker { display: flex; align-items: center; gap: 0.5rem; }
+.year-picker label { font-size: var(--text-sm); opacity: 0.85; }
+
+.app-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-muted);
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--ink); background: var(--surface-hover); }
+.nav-tab[aria-current='page'] {
+  color: var(--brand-primary);
+  border-bottom-color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.app-main { max-width: 1400px; margin: 0 auto; padding: 1.25rem; }
+.app-footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+}
+
+/* --- Panels -------------------------------------------------------------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 1.1rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+.panel-title { font-size: var(--text-lg); font-weight: 650; }
+.panel-actions { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.panel-note { color: var(--ink-muted); font-size: var(--text-sm); margin-bottom: 0.9rem; }
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 550;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}
+.btn-primary:hover { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
+
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(1.08); }
+
+.btn-ghost { background: none; border-color: transparent; color: var(--ink-muted); }
+.btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+
+.btn-sm { padding: 0.25rem 0.5rem; font-size: var(--text-xs); }
+
+.app-header .btn {
+  background: rgb(255 255 255 / 12%);
+  border-color: rgb(255 255 255 / 25%);
+  color: var(--brand-on-primary);
+}
+.app-header .btn:hover { background: rgb(255 255 255 / 22%); }
+
+/* --- Forms --------------------------------------------------------------- */
+
+.input {
+  font: inherit;
+  font-size: var(--text-sm);
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.input:focus { border-color: var(--brand-primary); box-shadow: var(--focus-ring); outline: none; }
+
+textarea.input { min-height: 4.5rem; resize: vertical; }
+
+.field { margin-bottom: 0.85rem; }
+.field-label { display: block; font-size: var(--text-sm); font-weight: 600; margin-bottom: 0.25rem; }
+.field-hint { font-size: var(--text-xs); color: var(--ink-muted); margin: 0.25rem 0 0; }
+
+.field-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.field-row > .field { flex: 1 1 10rem; }
+
+.checkbox-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.checkbox-label:hover { background: var(--surface-hover); }
+
+.form-errors {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.9rem;
+  font-size: var(--text-sm);
+}
+.form-errors ul { margin: 0; padding-left: 1.1rem; }
+
+.filters { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1rem; }
+.filters .field { margin-bottom: 0; min-width: 9rem; }
+
+/* --- Tables -------------------------------------------------------------- */
+
+.table-scroll { overflow-x: auto; }
+
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th, .table td {
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.table th {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--surface-sunken);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.table tbody tr:hover { background: var(--surface-hover); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.align-right { text-align: right; }
+.align-center { text-align: center; }
+
+.num { font-variant-numeric: tabular-nums; }
+.strong { font-weight: 650; }
+.muted { color: var(--ink-muted); }
+.faint { color: var(--ink-faint); }
+.small { font-size: var(--text-xs); }
+.nowrap { white-space: nowrap; }
+
+.empty {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.row-actions { display: flex; gap: 0.35rem; justify-content: flex-end; }
+
+/* --- Pills and badges ---------------------------------------------------- */
+
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-neutral { background: var(--surface-sunken); color: var(--ink-muted); }
+.pill-ok { background: var(--ok-bg); color: var(--ok); }
+.pill-warn { background: var(--warn-bg); color: var(--warn); }
+.pill-danger { background: var(--danger-bg); color: var(--danger); }
+
+.swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+}
+
+/* --- Summary cards ------------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+.stat-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+}
+.stat-value { font-size: var(--text-xl); font-weight: 680; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: var(--text-xs); color: var(--ink-muted); margin-top: 0.3rem; }
+
+/* --- Remaining-days bar -------------------------------------------------- */
+
+.meter {
+  height: 6px;
+  background: var(--surface-sunken);
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 5rem;
+}
+.meter-fill { height: 100%; background: var(--leave-annual); border-radius: 3px; }
+.meter-fill.is-full { background: var(--danger); }
+.meter-fill.is-high { background: var(--warn); }
+
+/* --- Wallchart ----------------------------------------------------------- */
+
+.wallchart-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+
+.wallchart { border-collapse: collapse; width: 100%; font-size: var(--text-xs); }
+
+.wallchart th, .wallchart td {
+  border: 1px solid var(--border);
+  padding: 0;
+  text-align: center;
+}
+
+.wallchart .wc-name {
+  text-align: left;
+  padding: 0.35rem 0.6rem;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 2;
+  font-size: var(--text-sm);
+  font-weight: 550;
+  min-width: 8.5rem;
+}
+.wallchart thead .wc-name { background: var(--surface-sunken); z-index: 3; }
+
+.wc-day { width: 1.6rem; min-width: 1.6rem; height: 1.9rem; }
+.wc-dow { font-size: 0.65rem; color: var(--ink-faint); font-weight: 500; }
+.wc-dom { font-size: var(--text-xs); color: var(--ink-muted); font-weight: 600; }
+
+.wallchart thead th { background: var(--surface-sunken); padding: 0.2rem 0; }
+.wallchart thead th.is-weekend, .wallchart td.is-weekend { background: var(--weekend-bg); }
+.wallchart thead th.is-holiday, .wallchart td.is-holiday { background: var(--holiday-bg); }
+.wallchart thead th.is-holiday .wc-dom { color: var(--holiday-ink); }
+.wallchart td.is-today, .wallchart thead th.is-today { box-shadow: inset 0 0 0 2px var(--today-outline); }
+
+.wc-mark { display: block; width: 100%; height: 1.9rem; }
+.wc-mark.is-half-am { background: linear-gradient(to bottom, currentColor 50%, transparent 50%); }
+.wc-mark.is-half-pm { background: linear-gradient(to top, currentColor 50%, transparent 50%); }
+.wc-mark.is-full { background: currentColor; }
+
+.wc-total { font-variant-numeric: tabular-nums; padding: 0 0.5rem; white-space: nowrap; font-weight: 600; }
+
+.legend { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.75rem; font-size: var(--text-xs); color: var(--ink-muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 0.3rem; }
+.legend-box { width: 0.8rem; height: 0.8rem; border-radius: 2px; border: 1px solid var(--border); }
+
+.month-nav { display: flex; align-items: center; gap: 0.5rem; }
+.month-label { font-weight: 650; min-width: 9rem; text-align: center; }
+
+/* --- Modal --------------------------------------------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(10 18 28 / 55%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: min(34rem, 100%);
+  max-height: none;
+}
+.modal-wide { width: min(52rem, 100%); }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: var(--text-lg); font-weight: 650; flex: 1; }
+.modal-body { padding: 1.1rem; }
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-sunken);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.cost-preview {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: var(--text-sm);
+  margin-bottom: 0.85rem;
+}
+.cost-preview .cost-value { font-weight: 700; font-size: var(--text-lg); }
+
+/* --- Toasts -------------------------------------------------------------- */
+
+.toast-host { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200; }
+.toast {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: var(--text-sm);
+  max-width: 22rem;
+}
+.toast-success { background: var(--ok); color: #fff; }
+.toast-warn { background: var(--warn); color: #fff; }
+.toast-danger { background: var(--danger); color: #fff; }
+
+/* --- Banners ------------------------------------------------------------- */
+
+.banner {
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: var(--text-sm);
+  margin-bottom: 1rem;
+  border: 1px solid;
+}
+.banner-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+.banner-danger { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+.banner-info { background: var(--surface-sunken); border-color: var(--border); color: var(--ink-muted); }
+
+/* --- Settings ------------------------------------------------------------ */
+
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; }
+.holiday-list { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+.holiday-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.holiday-list li:last-child { border-bottom: 0; }
+.holiday-date { font-variant-numeric: tabular-nums; color: var(--ink-muted); min-width: 6.5rem; }
+.holiday-name { flex: 1; }
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .app-main { padding: 0.75rem; }
+  .header-inner { padding: 0.6rem 0.85rem; }
+  .brand-name { font-size: var(--text-base); }
+  .panel { padding: 0.85rem; }
+  .field-row { flex-direction: column; gap: 0; }
+}
+
+/* --- Print --------------------------------------------------------------- */
+
+@media print {
+  .app-nav, .panel-actions, .app-footer, .toast-host, .row-actions, .no-print { display: none !important; }
+  body { background: #fff; }
+  .app-header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  .panel { border: 0; box-shadow: none; padding: 0; margin-bottom: 1rem; break-inside: avoid; }
+  .wallchart-scroll { overflow: visible; border: 0; }
+  .wallchart { font-size: 8pt; }
+  .wallchart th, .wallchart td { border-color: #999; }
+  .wc-day { width: auto; min-width: 0; }
+  /* Backgrounds carry the meaning on the wallchart, so ask the browser to keep them. */
+  .wallchart, .wallchart * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: landscape; margin: 10mm; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Swap assets/logo.svg for the real logo; onerror falls back to text. -->
+        <img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLQogIFBMQUNFSE9MREVSIExPR08g4oCUIHJlcGxhY2UgdGhpcyBmaWxlIHdpdGggdGhlIHJlYWwgQXJyb3cgTW90b3IgQ29tcGFueSBsb2dvLgoKICBJdCBpcyBkcmF3biBpbiBgY3VycmVudENvbG9yYCBzbyBpdCBwaWNrcyB1cCB0aGUgaGVhZGVyIHRleHQgY29sb3VyIGF1dG9tYXRpY2FsbHkuCiAgQSByZWFsIGxvZ28gZmlsZSAoU1ZHIG9yIFBORykgY2FuIHNpbXBseSBvdmVyd3JpdGUgdGhpcyBvbmU7IGl0IGlzIGRpc3BsYXllZCBhdCA0MHB4CiAgdGFsbCwgc28gYSB3aWRlIGxhbmRzY2FwZSBtYXJrIHdvcmtzIGJlc3QuIElmIHRoZSBmaWxlIGlzIG1pc3Npbmcgb3IgZmFpbHMgdG8gbG9hZCwKICB0aGUgYXBwIGZhbGxzIGJhY2sgdG8gc2hvd2luZyB0aGUgY29tcGFueSBuYW1lIGFzIHRleHQuCi0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDIwMCA0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcnJvdyBNb3RvciBDb21wYW55Ij4KICA8ZyBmaWxsPSJjdXJyZW50Q29sb3IiPgogICAgPCEtLSBDaGV2cm9uIG1hcmsgLS0+CiAgICA8cGF0aCBkPSJNNCAyMCBMMTggNiBMMjYgNiBMMTIgMjAgTDI2IDM0IEwxOCAzNCBaIi8+CiAgICA8cGF0aCBkPSJNMjIgMjAgTDM2IDYgTDQ0IDYgTDMwIDIwIEw0NCAzNCBMMzYgMzQgWiIgb3BhY2l0eT0iMC41NSIvPgogIDwvZz4KICA8dGV4dCB4PSI1NCIgeT0iMTgiIGZpbGw9ImN1cnJlbnRDb2xvciIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVJST1c8L3RleHQ+CiAgPHRleHQgeD0iNTQiIHk9IjMyIiBmaWxsPSJjdXJyZW50Q29sb3IiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9IjUwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgb3BhY2l0eT0iMC44Ij5NT1RPUiBDT01QQU5ZPC90ZXh0Pgo8L3N2Zz4K" alt=""
+             onerror="this.style.display='none'">
+        <div class="brand-text">
+          <div class="brand-name" id="company-name">Arrow Motor Company</div>
+          <div class="brand-sub">Annual leave tracker</div>
+        </div>
+      </div>
+      <div class="header-spacer"></div>
+      <div class="year-picker">
+        <label for="year-select">Leave year</label>
+        <div id="year-select-host"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="app-nav" aria-label="Sections">
+    <div class="nav-inner" id="nav"></div>
+  </nav>
+
+  <main class="app-main" id="view" tabindex="-1">
+    <noscript>
+      <p>This tracker needs JavaScript enabled.</p>
+    </noscript>
+  </main>
+
+  <footer class="app-footer">
+    <p id="footer-note"></p>
+  </footer>
+
+  <script>
+/* ---- src/ui/components.js ---- */
+/**
+ * Small DOM helpers. Deliberately not a framework — the app is a handful of screens
+ * that each rebuild their own subtree, which is fast enough for five staff and keeps
+ * the whole thing dependency-free.
+ */
+
+/**
+ * Build an element. `props` sets properties (className, value, onclick, …); keys
+ * starting with 'data-' or 'aria-' become attributes. Children may be nodes, strings,
+ * or nested arrays, and null/false/undefined are skipped so `cond && el(...)` works.
+ */
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'style' && typeof value === 'object') Object.assign(node.style, value);
+    else if (key.startsWith('data-') || key.startsWith('aria-') || key === 'role' || key === 'for') {
+      node.setAttribute(key === 'for' ? 'for' : key, value);
+    } else if (key.startsWith('on') && typeof value === 'function') {
+      node.addEventListener(key.slice(2).toLowerCase(), value);
+    } else {
+      node[key] = value;
+    }
+  }
+
+  appendAll(node, children);
+  return node;
+}
+
+function appendAll(node, children) {
+  for (const child of children.flat(Infinity)) {
+    if (child === null || child === undefined || child === false || child === true) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function clear(node) {
+  while (node.firstChild) node.firstChild.remove();
+  return node;
+}
+
+/** A labelled form field wrapping any control. */
+function field(labelText, control, hint = null) {
+  const id = control.id || `f_${Math.random().toString(36).slice(2, 9)}`;
+  control.id = id;
+  return el(
+    'div', { class: 'field' },
+    el('label', { class: 'field-label', for: id }, labelText),
+    control,
+    hint && el('p', { class: 'field-hint' }, hint),
+  );
+}
+
+function select(options, value, onChange, props = {}) {
+  const node = el('select', { class: 'input', ...props });
+  for (const option of options) {
+    node.append(el('option', { value: option.value, selected: option.value === value }, option.label));
+  }
+  if (onChange) node.addEventListener('change', () => onChange(node.value));
+  return node;
+}
+
+function button(label, onClick, { variant = 'default', ...props } = {}) {
+  return el('button', { class: `btn btn-${variant}`, type: 'button', onclick: onClick, ...props }, label);
+}
+
+/** A coloured status pill. */
+function pill(text, tone = 'neutral') {
+  return el('span', { class: `pill pill-${tone}` }, text);
+}
+
+/** Table from an array of column definitions and a list of rows. */
+function table(columns, rows, { rowKey = null, empty = 'Nothing to show.' } = {}) {
+  if (!rows.length) return el('p', { class: 'empty' }, empty);
+
+  return el(
+    'div', { class: 'table-scroll' },
+    el(
+      'table', { class: 'table' },
+      el('thead', {}, el('tr', {}, columns.map((column) => el(
+        'th', { class: column.align ? `align-${column.align}` : null, scope: 'col' }, column.header,
+      )))),
+      el('tbody', {}, rows.map((row) => el(
+        'tr', { 'data-key': rowKey ? rowKey(row) : null },
+        columns.map((column) => el(
+          'td',
+          { class: column.align ? `align-${column.align}` : null, 'data-label': column.header },
+          column.cell(row),
+        )),
+      ))),
+    ),
+  );
+}
+
+let openModal = null;
+
+/**
+ * A modal dialog. Returns a handle with `close()`. Focus moves into the dialog and
+ * Escape closes it, so it is usable without a mouse.
+ */
+function modal(title, content, { actions = [], onClose = null, wide = false } = {}) {
+  if (openModal) openModal.close();
+
+  const previouslyFocused = document.activeElement;
+  const body = el('div', { class: 'modal-body' }, content);
+  const footer = actions.length ? el('div', { class: 'modal-footer' }, actions) : null;
+
+  const dialog = el(
+    'div', { class: `modal${wide ? ' modal-wide' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+    el('div', { class: 'modal-header' },
+      el('h2', { class: 'modal-title' }, title),
+      button('✕', () => handle.close(), { variant: 'ghost', 'aria-label': 'Close' })),
+    body,
+    footer,
+  );
+
+  const overlay = el('div', { class: 'overlay', onclick: (event) => {
+    if (event.target === overlay) handle.close();
+  } }, dialog);
+
+  const onKeyDown = (event) => {
+    if (event.key === 'Escape') handle.close();
+  };
+
+  const handle = {
+    close() {
+      if (openModal !== handle) return;
+      openModal = null;
+      document.removeEventListener('keydown', onKeyDown);
+      overlay.remove();
+      previouslyFocused?.focus?.();
+      onClose?.();
+    },
+    body,
+  };
+
+  document.addEventListener('keydown', onKeyDown);
+  document.body.append(overlay);
+  openModal = handle;
+
+  // Focus the first control so keyboard users land inside the dialog.
+  (dialog.querySelector('input, select, textarea, button:not([aria-label="Close"])') ?? dialog).focus?.();
+  return handle;
+}
+
+/** Yes/no confirmation. Resolves true when confirmed. */
+function confirmDialog(title, message, { confirmLabel = 'Confirm', danger = false } = {}) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const handle = modal(title, el('p', {}, message), {
+      actions: [
+        button('Cancel', () => { finish(false); handle.close(); }, { variant: 'ghost' }),
+        button(confirmLabel, () => { finish(true); handle.close(); }, { variant: danger ? 'danger' : 'primary' }),
+      ],
+      onClose: () => finish(false),
+    });
+  });
+}
+
+let toastTimer = null;
+
+/** A brief message in the corner. Tone is 'info' | 'success' | 'warn' | 'danger'. */
+function toast(message, tone = 'success') {
+  let host = document.querySelector('.toast-host');
+  if (!host) {
+    host = el('div', { class: 'toast-host', role: 'status', 'aria-live': 'polite' });
+    document.body.append(host);
+  }
+  clear(host);
+  host.append(el('div', { class: `toast toast-${tone}` }, message));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => clear(host), 4000);
+}
+
+/** A page section with a heading and optional right-aligned actions. */
+function section(title, actions, ...content) {
+  return el(
+    'section', { class: 'panel' },
+    el('div', { class: 'panel-head' },
+      el('h2', { class: 'panel-title' }, title),
+      actions && el('div', { class: 'panel-actions' }, actions)),
+    ...content,
+  );
+}
+
+/** Read every named control in a form into a plain object. */
+function readForm(root) {
+  const values = {};
+  for (const input of root.querySelectorAll('[name]')) {
+    if (input.type === 'checkbox') {
+      if (input.dataset.group) {
+        values[input.name] ??= [];
+        if (input.checked) values[input.name].push(input.value);
+      } else {
+        values[input.name] = input.checked;
+      }
+    } else {
+      values[input.name] = input.value;
+    }
+  }
+  return values;
+}
+
+/** Show validation errors above a form, replacing any previous list. */
+function showErrors(container, errors) {
+  container.querySelector('.form-errors')?.remove();
+  if (!errors.length) return false;
+  container.prepend(el(
+    'div', { class: 'form-errors', role: 'alert' },
+    el('ul', {}, errors.map((error) => el('li', {}, error))),
+  ));
+  return true;
+}
+
+/* ---- src/core/dates.js ---- */
+/**
+ * Date helpers.
+ *
+ * Every date in this app is an ISO day string ('2026-08-03'). We deliberately never
+ * store Date objects: they carry a time and a timezone, and both cause off-by-one-day
+ * bugs the moment the browser is west of UTC. Dates are parsed to UTC-midnight Date
+ * objects only for arithmetic, then formatted straight back to strings.
+ */
+
+const MONDAY = 1;
+const SATURDAY = 6;
+const SUNDAY = 0;
+
+const WEEKDAYS = [
+  { index: 1, short: 'Mon', long: 'Monday' },
+  { index: 2, short: 'Tue', long: 'Tuesday' },
+  { index: 3, short: 'Wed', long: 'Wednesday' },
+  { index: 4, short: 'Thu', long: 'Thursday' },
+  { index: 5, short: 'Fri', long: 'Friday' },
+  { index: 6, short: 'Sat', long: 'Saturday' },
+  { index: 0, short: 'Sun', long: 'Sunday' },
+];
+
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** True if the value is a well-formed ISO day string for a date that actually exists. */
+function isIsoDate(value) {
+  if (typeof value !== 'string') return false;
+  const match = ISO_DAY.exec(value);
+  if (!match) return false;
+  const [, y, m, d] = match;
+  const date = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+  // Rejects 2026-02-30, which Date would silently roll forward to 2 March.
+  return toIso(date) === value;
+}
+
+/** ISO day string -> Date at UTC midnight. Throws on malformed input. */
+function parseIso(iso) {
+  if (!isIsoDate(iso)) throw new TypeError(`Not a valid ISO date: ${JSON.stringify(iso)}`);
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+/** Date -> ISO day string, using its UTC components. */
+function toIso(date) {
+  const y = String(date.getUTCFullYear()).padStart(4, '0');
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/** Build an ISO day string from numeric parts (month is 1-based). */
+function iso(year, month, day) {
+  return toIso(new Date(Date.UTC(year, month - 1, day)));
+}
+
+/** Today in the browser's local timezone, as an ISO day string. */
+function today(now = new Date()) {
+  return iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+
+function addDays(isoDate, days) {
+  const date = parseIso(isoDate);
+  date.setUTCDate(date.getUTCDate() + days);
+  return toIso(date);
+}
+
+/** Day of week: 0 = Sunday .. 6 = Saturday, matching Date#getDay. */
+function dayOfWeek(isoDate) {
+  return parseIso(isoDate).getUTCDay();
+}
+
+function year(isoDate) {
+  return Number(isoDate.slice(0, 4));
+}
+
+function month(isoDate) {
+  return Number(isoDate.slice(5, 7));
+}
+
+function dayOfMonth(isoDate) {
+  return Number(isoDate.slice(8, 10));
+}
+
+/** Whole days from `a` to `b`; negative when b precedes a. */
+function daysBetween(a, b) {
+  return Math.round((parseIso(b) - parseIso(a)) / 86400000);
+}
+
+function compare(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function min(a, b) {
+  return a <= b ? a : b;
+}
+
+function max(a, b) {
+  return a >= b ? a : b;
+}
+
+/** True when `isoDate` falls within [start, end], inclusive of both ends. */
+function isWithin(isoDate, start, end) {
+  return isoDate >= start && isoDate <= end;
+}
+
+/** True when [aStart, aEnd] and [bStart, bEnd] share at least one day. */
+function rangesOverlap(aStart, aEnd, bStart, bEnd) {
+  return aStart <= bEnd && bStart <= aEnd;
+}
+
+/** Every ISO day from start to end inclusive. Returns [] if end precedes start. */
+function eachDay(start, end) {
+  const days = [];
+  let cursor = start;
+  while (cursor <= end) {
+    days.push(cursor);
+    cursor = addDays(cursor, 1);
+  }
+  return days;
+}
+
+function daysInMonth(y, m) {
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+/** ISO day of the first day of a month. */
+function startOfMonth(y, m) {
+  return iso(y, m, 1);
+}
+
+function endOfMonth(y, m) {
+  return iso(y, m, daysInMonth(y, m));
+}
+
+/**
+ * The nth occurrence of a weekday in a month, e.g. nthWeekdayOfMonth(2026, 5, 1, 1)
+ * is the first Monday in May 2026.
+ */
+function nthWeekdayOfMonth(y, m, weekday, n) {
+  const first = startOfMonth(y, m);
+  const shift = (weekday - dayOfWeek(first) + 7) % 7;
+  return addDays(first, shift + (n - 1) * 7);
+}
+
+/** The last occurrence of a weekday in a month, e.g. the last Monday in August. */
+function lastWeekdayOfMonth(y, m, weekday) {
+  const last = endOfMonth(y, m);
+  const shift = (dayOfWeek(last) - weekday + 7) % 7;
+  return addDays(last, -shift);
+}
+
+/** Move forward to the next day that is not a Saturday or Sunday. */
+function nextWeekday(isoDate) {
+  let cursor = isoDate;
+  while (dayOfWeek(cursor) === SATURDAY || dayOfWeek(cursor) === SUNDAY) {
+    cursor = addDays(cursor, 1);
+  }
+  return cursor;
+}
+
+/** '2026-08-03' -> '3 Aug 2026'. */
+function formatShort(isoDate) {
+  const d = parseIso(isoDate);
+  return `${d.getUTCDate()} ${MONTH_NAMES[d.getUTCMonth()].slice(0, 3)} ${d.getUTCFullYear()}`;
+}
+
+/** '2026-08-03' -> 'Mon 3 Aug 2026'. */
+function formatLong(isoDate) {
+  const weekday = WEEKDAYS.find((w) => w.index === dayOfWeek(isoDate));
+  return `${weekday.short} ${formatShort(isoDate)}`;
+}
+
+/** A range as a single readable string, collapsing same-day ranges. */
+function formatRange(start, end) {
+  if (start === end) return formatShort(start);
+  if (start.slice(0, 7) === end.slice(0, 7)) {
+    return `${dayOfMonth(start)}–${formatShort(end)}`;
+  }
+  return `${formatShort(start)} – ${formatShort(end)}`;
+}
+
+/** Days rendered without a trailing '.0': 4 -> '4', 4.5 -> '4.5'. */
+function formatDays(value) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+/* ---- src/model/schema.js ---- */
+/**
+ * The shape of the stored document, its defaults, and the migrations that carry old
+ * saved data forward. Kept free of any DOM references so it can be unit-tested.
+ */
+
+
+
+const SCHEMA_VERSION = 1;
+const STORAGE_KEY = 'arrow-holiday-tracker';
+
+/** The five people at Arrow, seeded on first run so the app is usable immediately. */
+const SEED_STAFF = ['Michael', 'Adam', 'Marc', 'James', 'Michael Broad'];
+
+/**
+ * Leave types. Only types with `deductsAllowance` reduce the 23-day balance; the rest
+ * are recorded and reported separately. `colour` is a CSS custom property name so the
+ * palette stays in assets/theme.css and swaps with the rest of the branding.
+ */
+const DEFAULT_LEAVE_TYPES = [
+  { id: 'annual', label: 'Annual leave', colour: '--leave-annual', deductsAllowance: true },
+  { id: 'sick', label: 'Sick leave', colour: '--leave-sick', deductsAllowance: false },
+  { id: 'unpaid', label: 'Unpaid leave', colour: '--leave-unpaid', deductsAllowance: false },
+  { id: 'toil', label: 'TOIL', colour: '--leave-toil', deductsAllowance: false },
+  { id: 'other', label: 'Other', colour: '--leave-other', deductsAllowance: false },
+];
+
+function defaultSettings() {
+  return {
+    companyName: 'Arrow Motor Company',
+    companyLocation: 'Mandale Road, Thornaby, TS17 6AF',
+    // Arrow's allowance is 23 days plus bank holidays, so bank holidays never deduct.
+    defaultAllowance: 23,
+    defaultWorkingDays: [1, 2, 3, 4, 5],
+    leaveYearStart: { month: 1, day: 1 },
+    region: 'england-and-wales',
+    carryOverCap: 5,
+    carryOverExpiry: { month: 3, day: 31 },
+    leaveTypes: DEFAULT_LEAVE_TYPES.map((type) => ({ ...type })),
+    holidayOverrides: { added: [], removed: [] },
+  };
+}
+
+let idCounter = 0;
+
+/** Short unique id. Time-based plus a counter so a burst of calls can't collide. */
+function newId(prefix = 'id') {
+  idCounter += 1;
+  return `${prefix}_${Date.now().toString(36)}${idCounter.toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function makeStaff(name, settings = defaultSettings(), year = Number(today().slice(0, 4))) {
+  return {
+    id: newId('staff'),
+    name,
+    email: '',
+    jobTitle: '',
+    archived: false,
+    workingDays: [...settings.defaultWorkingDays],
+    startDate: '',
+    endDate: '',
+    allowances: {
+      [year]: { entitlement: settings.defaultAllowance, carriedIn: 0, adjustment: 0, note: '' },
+    },
+  };
+}
+
+/** A fresh document with the Arrow staff already set up on 23 days each. */
+function seedDocument(year = Number(today().slice(0, 4))) {
+  const settings = defaultSettings();
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    settings,
+    staff: SEED_STAFF.map((name) => makeStaff(name, settings, year)),
+    bookings: [],
+  };
+}
+
+function emptyDocument() {
+  return { schemaVersion: SCHEMA_VERSION, settings: defaultSettings(), staff: [], bookings: [] };
+}
+
+const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * Coerce whatever came out of storage (or an imported file) into a valid document.
+ *
+ * This is deliberately forgiving: a backup file that is a year old, hand-edited, or
+ * missing fields added since should still load rather than leaving someone staring at
+ * an error. Anything unrecognisable is replaced with a default.
+ */
+function normaliseDocument(raw) {
+  if (!isObject(raw)) return seedDocument();
+
+  const defaults = defaultSettings();
+  const rawSettings = isObject(raw.settings) ? raw.settings : {};
+
+  const settings = {
+    ...defaults,
+    ...rawSettings,
+    leaveYearStart: { ...defaults.leaveYearStart, ...(rawSettings.leaveYearStart ?? {}) },
+    carryOverExpiry: rawSettings.carryOverExpiry === null
+      ? null
+      : { ...defaults.carryOverExpiry, ...(rawSettings.carryOverExpiry ?? {}) },
+    defaultWorkingDays: normaliseWorkingDays(rawSettings.defaultWorkingDays, defaults.defaultWorkingDays),
+    leaveTypes: normaliseLeaveTypes(rawSettings.leaveTypes),
+    holidayOverrides: {
+      added: (rawSettings.holidayOverrides?.added ?? [])
+        .filter((h) => isObject(h) && typeof h.date === 'string')
+        .map((h) => ({ date: h.date, name: String(h.name ?? 'Company holiday') })),
+      removed: (rawSettings.holidayOverrides?.removed ?? []).filter((d) => typeof d === 'string'),
+    },
+  };
+
+  const staff = (Array.isArray(raw.staff) ? raw.staff : [])
+    .filter(isObject)
+    .map((person) => normaliseStaff(person, settings));
+
+  const knownStaff = new Set(staff.map((person) => person.id));
+  const knownTypes = new Set(settings.leaveTypes.map((type) => type.id));
+  const fallbackType = settings.leaveTypes[0]?.id ?? 'annual';
+
+  const bookings = (Array.isArray(raw.bookings) ? raw.bookings : [])
+    .filter((booking) => isObject(booking) && typeof booking.start === 'string' && typeof booking.end === 'string')
+    // Bookings whose staff member no longer exists would be invisible and undeletable.
+    .filter((booking) => knownStaff.has(booking.staffId))
+    .map((booking) => ({
+      id: typeof booking.id === 'string' ? booking.id : newId('bk'),
+      staffId: booking.staffId,
+      typeId: knownTypes.has(booking.typeId) ? booking.typeId : fallbackType,
+      start: booking.start,
+      end: booking.end < booking.start ? booking.start : booking.end,
+      startHalf: normaliseHalf(booking.startHalf),
+      endHalf: normaliseHalf(booking.endHalf),
+      note: String(booking.note ?? ''),
+    }));
+
+  return { schemaVersion: SCHEMA_VERSION, settings, staff, bookings };
+}
+
+function normaliseHalf(value) {
+  return value === 'am' || value === 'pm' ? value : 'none';
+}
+
+function normaliseWorkingDays(value, fallback) {
+  if (!Array.isArray(value)) return [...fallback];
+  const days = [...new Set(value.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))];
+  return days.length ? days.sort() : [...fallback];
+}
+
+function normaliseLeaveTypes(value) {
+  if (!Array.isArray(value) || !value.length) return DEFAULT_LEAVE_TYPES.map((type) => ({ ...type }));
+  const types = value
+    .filter((type) => isObject(type) && typeof type.id === 'string' && type.id)
+    .map((type) => ({
+      id: type.id,
+      label: String(type.label ?? type.id),
+      colour: typeof type.colour === 'string' ? type.colour : '--leave-other',
+      deductsAllowance: Boolean(type.deductsAllowance),
+    }));
+  if (!types.length) return DEFAULT_LEAVE_TYPES.map((t) => ({ ...t }));
+  // Something has to draw down the allowance, or every balance would read 23 forever.
+  if (!types.some((type) => type.deductsAllowance)) types[0].deductsAllowance = true;
+  return types;
+}
+
+function normaliseStaff(person, settings) {
+  const allowances = {};
+  if (isObject(person.allowances)) {
+    for (const [year, record] of Object.entries(person.allowances)) {
+      if (!/^\d{4}$/.test(year) || !isObject(record)) continue;
+      allowances[year] = {
+        entitlement: Number(record.entitlement ?? settings.defaultAllowance) || 0,
+        carriedIn: Number(record.carriedIn ?? 0) || 0,
+        adjustment: Number(record.adjustment ?? 0) || 0,
+        note: String(record.note ?? ''),
+      };
+    }
+  }
+  return {
+    id: typeof person.id === 'string' ? person.id : newId('staff'),
+    name: String(person.name ?? 'Unnamed'),
+    email: String(person.email ?? ''),
+    jobTitle: String(person.jobTitle ?? ''),
+    archived: Boolean(person.archived),
+    workingDays: normaliseWorkingDays(person.workingDays, settings.defaultWorkingDays),
+    startDate: typeof person.startDate === 'string' ? person.startDate : '',
+    endDate: typeof person.endDate === 'string' ? person.endDate : '',
+    allowances,
+  };
+}
+
+/**
+ * The allowance record for a year, created from the defaults if this is the first time
+ * anyone has looked at that year. Returns the record so callers can mutate it.
+ */
+function ensureAllowance(staff, year, settings) {
+  const key = String(year);
+  if (!staff.allowances[key]) {
+    staff.allowances[key] = {
+      entitlement: settings.defaultAllowance,
+      carriedIn: 0,
+      adjustment: 0,
+      note: '',
+    };
+  }
+  return staff.allowances[key];
+}
+
+/** Staff who are still employed — everything except the archived ones. */
+function activeStaff(doc) {
+  return doc.staff.filter((person) => !person.archived);
+}
+
+/** Years that appear anywhere in the data, so the year picker only offers real options. */
+function knownYears(doc, currentYear = Number(today().slice(0, 4))) {
+  const years = new Set([currentYear, currentYear + 1]);
+  for (const person of doc.staff) {
+    for (const year of Object.keys(person.allowances)) years.add(Number(year));
+  }
+  for (const booking of doc.bookings) {
+    years.add(Number(booking.start.slice(0, 4)));
+    years.add(Number(booking.end.slice(0, 4)));
+  }
+  return [...years].filter(Number.isFinite).sort((a, b) => a - b);
+}
+
+/* ---- src/model/storage.js ---- */
+/**
+ * Persistence. Everything lives in one localStorage key.
+ *
+ * Because the only copy of the data is in this browser, backup is a first-class
+ * feature rather than an afterthought: exportJson/importJson are what stand between a
+ * cleared cache and a lost year of records.
+ */
+
+
+
+
+/** localStorage, or an in-memory stand-in when it is unavailable (private mode, file://). */
+function backingStore() {
+  try {
+    const probe = '__arrow_probe__';
+    window.localStorage.setItem(probe, '1');
+    window.localStorage.removeItem(probe);
+    return window.localStorage;
+  } catch {
+    return memoryStore();
+  }
+}
+
+function memoryStore() {
+  const map = new Map();
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, value),
+    removeItem: (key) => map.delete(key),
+    isMemoryOnly: true,
+  };
+}
+
+let store = null;
+function getStore() {
+  if (!store) store = backingStore();
+  return store;
+}
+
+/** True when we fell back to memory, so the UI can warn that nothing will be saved. */
+function isEphemeral() {
+  return Boolean(getStore().isMemoryOnly);
+}
+
+/**
+ * Load the saved document, seeding the five Arrow staff on first run. A corrupt or
+ * half-written value is replaced rather than thrown, so the app always opens.
+ */
+function load() {
+  const raw = getStore().getItem(STORAGE_KEY);
+  if (!raw) {
+    const seeded = seedDocument();
+    save(seeded);
+    return { doc: seeded, seeded: true };
+  }
+  try {
+    return { doc: normaliseDocument(JSON.parse(raw)), seeded: false };
+  } catch {
+    const seeded = seedDocument();
+    return { doc: seeded, seeded: true, recovered: true };
+  }
+}
+
+function save(doc) {
+  try {
+    getStore().setItem(STORAGE_KEY, JSON.stringify(doc));
+    return { ok: true };
+  } catch (error) {
+    // Almost always a full quota. The caller surfaces this so the operator can export.
+    return { ok: false, error: error?.message ?? 'Could not save' };
+  }
+}
+
+function clearStorage() {
+  getStore().removeItem(STORAGE_KEY);
+}
+
+/** The document as a pretty-printed backup file, with a little provenance. */
+function exportJson(doc) {
+  return JSON.stringify(
+    { ...doc, exportedAt: new Date().toISOString(), schemaVersion: SCHEMA_VERSION },
+    null,
+    2,
+  );
+}
+
+/**
+ * Parse a backup file. Returns `{ ok, doc }` or `{ ok: false, error }` — never throws,
+ * because the input is whatever file someone happened to pick.
+ */
+function importJson(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, error: 'That file is not valid JSON. Choose a backup exported from this app.' };
+  }
+  if (!parsed || typeof parsed !== 'object' || (!parsed.staff && !parsed.settings)) {
+    return { ok: false, error: 'That file does not look like a holiday tracker backup.' };
+  }
+  const doc = normaliseDocument(parsed);
+  return { ok: true, doc, staffCount: doc.staff.length, bookingCount: doc.bookings.length };
+}
+
+function backupFilename(extension = 'json') {
+  return `arrow-leave-backup-${today()}.${extension}`;
+}
+
+/** Trigger a browser download for generated text. */
+function downloadText(filename, text, mime = 'application/json') {
+  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Revoking immediately can cancel the download in some browsers.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---- src/core/holidays.js ---- */
+/**
+ * England & Wales bank holidays.
+ *
+ * Computed rather than hardcoded so the tracker keeps working in future years without
+ * anyone having to maintain a list. One-off holidays (jubilees, coronations, state
+ * funerals) can't be derived from a rule, so the known ones are listed and anything
+ * new can be added by hand in Settings.
+ */
+
+
+
+/**
+ * Easter Sunday, via the Meeus/Jones/Butcher algorithm for the Gregorian calendar.
+ * Valid for any year from 1583 onwards.
+ */
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return iso(year, month, day);
+}
+
+/**
+ * One-off changes that no rule can produce. Each entry either adds a holiday or
+ * replaces one of the computed ones for that year.
+ */
+const ONE_OFFS = {
+  2022: {
+    // The spring bank holiday moved to sit beside the Platinum Jubilee.
+    replace: { spring: { date: '2022-06-02', name: 'Spring bank holiday' } },
+    add: [
+      { date: '2022-06-03', name: 'Platinum Jubilee bank holiday' },
+      { date: '2022-09-19', name: 'State Funeral of Queen Elizabeth II' },
+    ],
+  },
+  2023: {
+    add: [{ date: '2023-05-08', name: "Coronation of King Charles III" }],
+  },
+};
+
+function weekend(isoDate) {
+  const d = dayOfWeek(isoDate);
+  return d === SATURDAY || d === SUNDAY;
+}
+
+/**
+ * The statutory England & Wales bank holidays for a year, before any user overrides.
+ *
+ * Fixed-date holidays that land on a weekend move to the next weekday that is not
+ * already a bank holiday — which is why New Year 2022 became Monday 3 January, and why
+ * Christmas 2022 was observed on Tuesday 27th while Boxing Day kept Monday 26th.
+ */
+function statutoryHolidays(year) {
+  const easter = easterSunday(year);
+
+  // Holidays that are always on a weekday by construction need no substitution.
+  const fixedToWeekday = [
+    { key: 'goodFriday', date: addDays(easter, -2), name: 'Good Friday' },
+    { key: 'easterMonday', date: addDays(easter, 1), name: 'Easter Monday' },
+    { key: 'earlyMay', date: nthWeekdayOfMonth(year, 5, MONDAY, 1), name: 'Early May bank holiday' },
+    { key: 'spring', date: lastWeekdayOfMonth(year, 5, MONDAY), name: 'Spring bank holiday' },
+    { key: 'summer', date: lastWeekdayOfMonth(year, 8, MONDAY), name: 'Summer bank holiday' },
+  ];
+
+  // Holidays pinned to a calendar date, which may need moving off a weekend.
+  const pinned = [
+    { key: 'newYear', date: iso(year, 1, 1), name: "New Year's Day" },
+    { key: 'christmas', date: iso(year, 12, 25), name: 'Christmas Day' },
+    { key: 'boxingDay', date: iso(year, 12, 26), name: 'Boxing Day' },
+  ];
+
+  const taken = new Set(fixedToWeekday.map((h) => h.date));
+  const resolved = [...fixedToWeekday];
+
+  // First pass: anything already on a free weekday keeps its date. Doing this before
+  // substitution is what keeps Boxing Day on Monday 26 Dec 2022 rather than displacing it.
+  const needsMoving = [];
+  for (const holiday of pinned) {
+    if (!weekend(holiday.date) && !taken.has(holiday.date)) {
+      taken.add(holiday.date);
+      resolved.push(holiday);
+    } else {
+      needsMoving.push(holiday);
+    }
+  }
+
+  // Second pass: push each remaining holiday to the next free weekday.
+  for (const holiday of needsMoving) {
+    let candidate = nextWeekday(holiday.date);
+    while (taken.has(candidate)) candidate = nextWeekday(addDays(candidate, 1));
+    taken.add(candidate);
+    resolved.push({ ...holiday, date: candidate, name: `${holiday.name} (substitute day)` });
+  }
+
+  const oneOff = ONE_OFFS[year];
+  if (oneOff) {
+    for (const [key, replacement] of Object.entries(oneOff.replace ?? {})) {
+      const target = resolved.find((h) => h.key === key);
+      if (target) Object.assign(target, replacement);
+    }
+    for (const extra of oneOff.add ?? []) {
+      resolved.push({ key: extra.date, ...extra });
+    }
+  }
+
+  return resolved.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+/**
+ * Bank holidays for a year with the user's Settings overrides applied.
+ * `overrides` is `{ added: [{date, name}], removed: ['2026-05-04'] }`.
+ */
+function holidaysForYear(year, overrides = {}) {
+  const removed = new Set(overrides.removed ?? []);
+  const holidays = statutoryHolidays(year).filter((h) => !removed.has(h.date));
+
+  for (const extra of overrides.added ?? []) {
+    if (Number(extra.date.slice(0, 4)) !== year) continue;
+    if (removed.has(extra.date)) continue;
+    if (holidays.some((h) => h.date === extra.date)) continue;
+    holidays.push({ key: extra.date, date: extra.date, name: extra.name, custom: true });
+  }
+
+  return holidays.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+/**
+ * A lookup of ISO date -> holiday name spanning the given years. Building this once and
+ * passing it around keeps the per-day cost of counting leave down to a Map hit.
+ */
+function holidayMap(years, overrides = {}) {
+  const map = new Map();
+  for (const year of new Set(years)) {
+    for (const holiday of holidaysForYear(year, overrides)) {
+      map.set(holiday.date, holiday.name);
+    }
+  }
+  return map;
+}
+
+/** Convenience for a date range: builds the map covering every year it touches. */
+function holidayMapForRange(startIso, endIso, overrides = {}) {
+  const from = Number(startIso.slice(0, 4));
+  const to = Number(endIso.slice(0, 4));
+  const years = [];
+  for (let y = from; y <= to; y += 1) years.push(y);
+  return holidayMap(years, overrides);
+}
+
+/* ---- src/core/leave.js ---- */
+/**
+ * Leave arithmetic: what a booking costs, and what each person has left.
+ *
+ * The single rule everything else is built on: a day is deducted only if it is one of
+ * that person's working days AND is not a bank holiday. Arrow's allowance is 23 days
+ * *plus* bank holidays, so a week off over Easter costs 4 days, not 5 — that falls out
+ * of the rule rather than being special-cased.
+ */
+
+
+
+const HALF_NONE = 'none';
+const HALF_AM = 'am';
+const HALF_PM = 'pm';
+
+const DEFAULT_WORKING_DAYS = [1, 2, 3, 4, 5];
+
+/** A person's working pattern, falling back to the company default. */
+function workingDaysFor(staff, settings = {}) {
+  const days = staff?.workingDays ?? settings.defaultWorkingDays ?? DEFAULT_WORKING_DAYS;
+  return Array.isArray(days) && days.length ? days : DEFAULT_WORKING_DAYS;
+}
+
+/**
+ * Expand a booking into the individual days it actually costs.
+ *
+ * Returns `[{ date, amount, period }]` where amount is 1 or 0.5 and period is
+ * 'full' | 'am' | 'pm'. Non-working days and bank holidays are omitted entirely, so the
+ * caller never has to think about them again. Used both for costing a booking and for
+ * drawing it on the wallchart, which keeps the two permanently in agreement.
+ */
+function expandBooking(booking, staff, holidays = new Map(), settings = {}) {
+  if (!booking?.start || !booking?.end || booking.end < booking.start) return [];
+
+  const working = new Set(workingDaysFor(staff, settings));
+  const isCounted = (date) => working.has(dayOfWeek(date)) && !holidays.has(date);
+
+  const counted = eachDay(booking.start, booking.end).filter(isCounted);
+  if (!counted.length) return [];
+
+  const singleDay = booking.start === booking.end;
+  const startHalf = booking.startHalf ?? HALF_NONE;
+  const endHalf = booking.endHalf ?? HALF_NONE;
+
+  return counted.map((date, index) => {
+    // Half-days only ever apply to the first and last counted days of the booking. If
+    // the booked start date is a weekend or bank holiday, the half applies to the first
+    // day that actually counts, which is what someone means by "back in on the Monday
+    // afternoon" when the Monday is the first working day of the range.
+    const isFirst = index === 0;
+    const isLast = index === counted.length - 1;
+
+    if (singleDay || (isFirst && isLast)) {
+      if (startHalf !== HALF_NONE) return { date, amount: 0.5, period: startHalf };
+      if (endHalf !== HALF_NONE) return { date, amount: 0.5, period: endHalf };
+      return { date, amount: 1, period: 'full' };
+    }
+    if (isFirst && startHalf !== HALF_NONE) return { date, amount: 0.5, period: HALF_PM };
+    if (isLast && endHalf !== HALF_NONE) return { date, amount: 0.5, period: HALF_AM };
+    return { date, amount: 1, period: 'full' };
+  });
+}
+
+/** Total days a booking costs. */
+function bookingDays(booking, staff, holidays, settings) {
+  return expandBooking(booking, staff, holidays, settings)
+    .reduce((total, day) => total + day.amount, 0);
+}
+
+/** Days a booking costs that fall inside [rangeStart, rangeEnd]. */
+function bookingDaysWithin(booking, staff, holidays, settings, rangeStart, rangeEnd) {
+  return expandBooking(booking, staff, holidays, settings)
+    .filter((day) => isWithin(day.date, rangeStart, rangeEnd))
+    .reduce((total, day) => total + day.amount, 0);
+}
+
+/** Problems that should stop a booking being saved. Empty array means it's fine. */
+function validateBooking(booking) {
+  const errors = [];
+  if (!booking.staffId) errors.push('Choose a staff member.');
+  if (!booking.typeId) errors.push('Choose a leave type.');
+  if (!booking.start) errors.push('Enter a start date.');
+  if (!booking.end) errors.push('Enter an end date.');
+  if (booking.start && booking.end && booking.end < booking.start) {
+    errors.push('The end date is before the start date.');
+  }
+
+  const singleDay = booking.start && booking.start === booking.end;
+  const startHalf = booking.startHalf ?? HALF_NONE;
+  const endHalf = booking.endHalf ?? HALF_NONE;
+
+  if (singleDay && startHalf !== HALF_NONE && endHalf !== HALF_NONE) {
+    errors.push('A single day can be a morning or an afternoon, not both.');
+  }
+  if (!singleDay && startHalf === HALF_AM) {
+    errors.push('A booking of more than one day cannot start with a morning only — use an afternoon.');
+  }
+  if (!singleDay && endHalf === HALF_PM) {
+    errors.push('A booking of more than one day cannot end with an afternoon only — use a morning.');
+  }
+  return errors;
+}
+
+/** Leave-year bounds for a year, honouring a non-January start if one is configured. */
+function leaveYearRange(year, settings = {}) {
+  const startMonth = settings.leaveYearStart?.month ?? 1;
+  const startDay = settings.leaveYearStart?.day ?? 1;
+  const pad = (n) => String(n).padStart(2, '0');
+  const start = `${year}-${pad(startMonth)}-${pad(startDay)}`;
+
+  if (startMonth === 1 && startDay === 1) return { start, end: `${year}-12-31` };
+
+  // A leave year starting in, say, April runs to the day before the same date next year.
+  const nextStart = new Date(Date.UTC(year + 1, startMonth - 1, startDay));
+  nextStart.setUTCDate(nextStart.getUTCDate() - 1);
+  const end = nextStart.toISOString().slice(0, 10);
+  return { start, end };
+}
+
+/** The date carried-over days expire, or null when carry-over never expires. */
+function carryOverExpiry(year, settings = {}) {
+  const expiry = settings.carryOverExpiry;
+  if (!expiry || !expiry.month) return null;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${year}-${pad(expiry.month)}-${pad(expiry.day ?? 1)}`;
+}
+
+function allowanceRecord(staff, year, settings = {}) {
+  const record = staff?.allowances?.[String(year)] ?? {};
+  return {
+    entitlement: Number(record.entitlement ?? settings.defaultAllowance ?? 0),
+    carriedIn: Number(record.carriedIn ?? 0),
+    adjustment: Number(record.adjustment ?? 0),
+    note: record.note ?? '',
+  };
+}
+
+function typeById(settings, typeId) {
+  return (settings.leaveTypes ?? []).find((type) => type.id === typeId);
+}
+
+/**
+ * A full picture of one person's leave year: what they are entitled to, what they have
+ * used, what is still booked ahead, and how much carry-over is at risk.
+ *
+ * Carry-over uses a first-used-first rule — days taken before the expiry date draw down
+ * the carried-over balance before touching this year's entitlement. Whatever is left
+ * when the expiry passes lapses. The dashboard shows each figure separately so the
+ * arithmetic is always explainable to whoever asks.
+ */
+function balanceFor(staff, year, bookings, settings = {}, holidays = new Map(), asOf = today()) {
+  const { start, end } = leaveYearRange(year, settings);
+  const { entitlement, carriedIn, adjustment, note } = allowanceRecord(staff, year, settings);
+
+  const mine = bookings.filter(
+    (booking) => booking.staffId === staff.id && rangesOverlap(booking.start, booking.end, start, end),
+  );
+
+  const byType = new Map();
+  let deductedTaken = 0;
+  let deductedBooked = 0;
+  let deductedBeforeExpiry = 0;
+  const expiry = carryOverExpiry(year, settings);
+
+  for (const booking of mine) {
+    const days = expandBooking(booking, staff, holidays, settings)
+      .filter((day) => isWithin(day.date, start, end));
+    if (!days.length) continue;
+
+    const total = days.reduce((sum, day) => sum + day.amount, 0);
+    byType.set(booking.typeId, (byType.get(booking.typeId) ?? 0) + total);
+
+    if (!typeById(settings, booking.typeId)?.deductsAllowance) continue;
+
+    for (const day of days) {
+      if (day.date <= asOf) deductedTaken += day.amount;
+      else deductedBooked += day.amount;
+      if (expiry && day.date <= expiry) deductedBeforeExpiry += day.amount;
+    }
+  }
+
+  const carryUsed = expiry ? Math.min(carriedIn, deductedBeforeExpiry) : carriedIn;
+  const carryUnused = Math.max(0, carriedIn - carryUsed);
+  const carryExpired = Boolean(expiry) && asOf > expiry;
+  const carryLapsed = carryExpired ? carryUnused : 0;
+  const carryAtRisk = carryExpired ? 0 : carryUnused;
+
+  const allowance = entitlement + carriedIn + adjustment;
+  const used = deductedTaken + deductedBooked;
+  const remaining = allowance - used - carryLapsed;
+
+  return {
+    staffId: staff.id,
+    year,
+    start,
+    end,
+    entitlement,
+    carriedIn,
+    adjustment,
+    note,
+    allowance,
+    taken: deductedTaken,
+    booked: deductedBooked,
+    used,
+    remaining,
+    carry: { expiry, used: carryUsed, lapsed: carryLapsed, atRisk: carryAtRisk, expired: carryExpired },
+    byType: Object.fromEntries(byType),
+    overBooked: remaining < 0,
+  };
+}
+
+/** Balances for everyone, in the order given. */
+function balancesFor(staffList, year, bookings, settings, holidays, asOf) {
+  return staffList.map((staff) => balanceFor(staff, year, bookings, settings, holidays, asOf));
+}
+
+/**
+ * A suggested pro-rata entitlement for someone who joins or leaves mid-year, based on
+ * the share of the year's working days they are actually employed for. Rounded to the
+ * nearest half day, and always offered as a suggestion the operator can overrule.
+ */
+function proRataEntitlement(staff, year, settings = {}, fullEntitlement = null) {
+  const { start, end } = leaveYearRange(year, settings);
+  const full = fullEntitlement ?? settings.defaultAllowance ?? 0;
+
+  const employedStart = staff?.startDate && staff.startDate > start ? staff.startDate : start;
+  const employedEnd = staff?.endDate && staff.endDate < end ? staff.endDate : end;
+  if (employedStart === start && employedEnd === end) return full;
+  if (employedEnd < employedStart) return 0;
+
+  const working = new Set(workingDaysFor(staff, settings));
+  const countWorking = (from, to) => eachDay(from, to).filter((d) => working.has(dayOfWeek(d))).length;
+
+  const wholeYear = countWorking(start, end);
+  if (!wholeYear) return 0;
+
+  const employed = countWorking(employedStart, employedEnd);
+  return Math.round((full * employed) / wholeYear * 2) / 2;
+}
+
+/** Days to carry into next year under the configured cap. */
+function carryOverFor(balance, settings = {}) {
+  const cap = Number(settings.carryOverCap ?? 0);
+  return Math.max(0, Math.min(cap, balance.remaining));
+}
+
+/**
+ * Pairs of bookings whose days collide, so the wallchart and dashboard can warn about
+ * two people being off at once. Only bookings from different people are compared.
+ */
+function findClashes(bookings, staffList, settings = {}, holidays = new Map(), year = null) {
+  const staffById = new Map(staffList.map((staff) => [staff.id, staff]));
+  const dayOwners = new Map();
+
+  for (const booking of bookings) {
+    const staff = staffById.get(booking.staffId);
+    if (!staff) continue;
+    for (const day of expandBooking(booking, staff, holidays, settings)) {
+      if (year && Number(day.date.slice(0, 4)) !== year) continue;
+      if (!dayOwners.has(day.date)) dayOwners.set(day.date, []);
+      dayOwners.get(day.date).push({ booking, staff });
+    }
+  }
+
+  const clashes = [];
+  for (const [date, owners] of dayOwners) {
+    const people = new Set(owners.map((o) => o.staff.id));
+    if (people.size > 1) {
+      clashes.push({ date, staff: owners.map((o) => o.staff), bookings: owners.map((o) => o.booking) });
+    }
+  }
+  return clashes.sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+/* ---- src/ui/leave-types.js ---- */
+/**
+ * Presenting leave types: looking one up, and drawing its colour. Shared so the
+ * dashboard, the leave list, the wallchart and the settings screen all label and colour
+ * a type identically.
+ */
+
+
+
+function findLeaveType(settings, typeId) {
+  return settings.leaveTypes.find((type) => type.id === typeId);
+}
+
+function leaveTypeLabel(settings, typeId) {
+  return findLeaveType(settings, typeId)?.label ?? typeId;
+}
+
+/** The type's colour as a CSS value, falling back to the neutral "other" colour. */
+function leaveTypeColour(settings, typeId) {
+  return `var(${findLeaveType(settings, typeId)?.colour ?? '--leave-other'})`;
+}
+
+/** A small colour square followed by the type's name. */
+function leaveTypeSwatch(settings, typeId) {
+  return el(
+    'span', { class: 'nowrap' },
+    el('span', { class: 'swatch', style: { background: leaveTypeColour(settings, typeId) } }),
+    leaveTypeLabel(settings, typeId),
+  );
+}
+
+/* ---- src/ui/bookings.js ---- */
+/**
+ * Leave screen: the full list of bookings, and the form for adding and editing them.
+ *
+ * The booking form shows what the dates will actually cost as you type, including which
+ * days are free because they are weekends or bank holidays. That live feedback is the
+ * point of the screen — it is where "is that week four days or five?" gets answered.
+ */
+
+
+
+
+const todayIso = today;
+
+
+
+const HALF_OPTIONS = [
+  { value: 'none', label: 'Full day' },
+  { value: 'am', label: 'Morning only' },
+  { value: 'pm', label: 'Afternoon only' },
+];
+
+/**
+ * The booking dialog. Rebuilds a small preview panel on every change so the day cost,
+ * and the reason for it, is always visible before saving.
+ *
+ * Exported so the dashboard's "Book leave" button opens the form directly rather than
+ * dropping the user on another screen to press a second button.
+ */
+function openBookingDialog(booking, state) {
+  const { doc, holidays, year } = state;
+  const { settings } = doc;
+  const isNew = !booking;
+  const people = doc.staff.filter((person) => !person.archived || person.id === booking?.staffId);
+
+  if (!people.length) {
+    const handle = modal('No staff yet', el('p', {}, 'Add a staff member before booking leave.'), {
+      actions: [button('Close', () => handle.close(), { variant: 'primary' })],
+    });
+    return;
+  }
+
+  const defaults = booking ?? {
+    staffId: people[0].id,
+    typeId: settings.leaveTypes[0]?.id ?? 'annual',
+    start: todayIso(),
+    end: todayIso(),
+    startHalf: 'none',
+    endHalf: 'none',
+    note: '',
+  };
+
+  const staffSelect = select(
+    people.map((person) => ({ value: person.id, label: person.name })),
+    defaults.staffId, null, { name: 'staffId' },
+  );
+  const typeSelect = select(
+    settings.leaveTypes.map((type) => ({
+      value: type.id,
+      label: type.deductsAllowance ? type.label : `${type.label} (does not use allowance)`,
+    })),
+    defaults.typeId, null, { name: 'typeId' },
+  );
+  const startInput = el('input', { class: 'input', name: 'start', type: 'date', value: defaults.start });
+  const endInput = el('input', { class: 'input', name: 'end', type: 'date', value: defaults.end });
+  const startHalfSelect = select(HALF_OPTIONS, defaults.startHalf ?? 'none', null, { name: 'startHalf' });
+  const endHalfSelect = select(HALF_OPTIONS, defaults.endHalf ?? 'none', null, { name: 'endHalf' });
+  const noteInput = el('textarea', { class: 'input', name: 'note', maxLength: 300 });
+  noteInput.value = defaults.note ?? '';
+
+  const preview = el('div', { class: 'cost-preview' });
+  const startHalfField = field('First day', startHalfSelect);
+  const endHalfField = field('Last day', endHalfSelect);
+  const startHalfLabel = startHalfField.querySelector('.field-label');
+
+  const currentDraft = () => {
+    const values = readForm(formBody);
+    return {
+      ...values,
+      startHalf: values.startHalf ?? 'none',
+      endHalf: values.endHalf ?? 'none',
+    };
+  };
+
+  function refreshPreview() {
+    const draft = currentDraft();
+    const person = doc.staff.find((candidate) => candidate.id === draft.staffId);
+    const singleDay = draft.start && draft.start === draft.end;
+
+    // A single day can only be a morning or an afternoon, so the second control is
+    // meaningless there — hide it rather than let someone build a contradiction.
+    endHalfField.style.display = singleDay ? 'none' : '';
+    startHalfLabel.textContent = singleDay ? 'Part of day' : 'First day';
+
+    const errors = validateBooking(draft);
+    if (errors.length) {
+      preview.className = 'cost-preview';
+      preview.replaceChildren(el('span', { class: 'muted' }, errors[0]));
+      return;
+    }
+
+    const expanded = expandBooking(draft, person, holidays, settings);
+    const cost = expanded.reduce((total, day) => total + day.amount, 0);
+    const type = findLeaveType(settings, draft.typeId);
+
+    // Name any bank holidays inside the range, so a shorter-than-expected cost explains itself.
+    const counted = new Set(expanded.map((day) => day.date));
+    const freeDays = eachDay(draft.start, draft.end)
+      .filter((date) => !counted.has(date))
+      .map((date) => holidays.get(date))
+      .filter(Boolean);
+
+    // The balance excludes this booking, so editing an existing one does not count it twice.
+    const others = doc.bookings.filter((candidate) => candidate.id !== booking?.id);
+    const balance = person
+      ? balanceFor(person, Number(draft.start.slice(0, 4)), others, settings, holidays, state.today)
+      : null;
+
+    preview.replaceChildren(
+      el('div', {},
+        el('span', { class: 'cost-value' }, formatDays(cost)),
+        ` ${cost === 1 ? 'day' : 'days'}`,
+        type && !type.deductsAllowance
+          ? el('span', { class: 'muted' }, ` of ${type.label.toLowerCase()} — does not use the annual allowance`)
+          : null),
+      freeDays.length
+        ? el('div', { class: 'small muted', style: { marginTop: '0.25rem' } },
+          `Not deducted: ${[...new Set(freeDays)].join(', ')}.`)
+        : null,
+      balance && type?.deductsAllowance
+        ? el('div', { class: 'small muted', style: { marginTop: '0.25rem' } },
+          `${person.name} would have ${formatDays(balance.remaining - cost)} of `
+          + `${formatDays(balance.allowance)} days left.`)
+        : null,
+    );
+  }
+
+  const formBody = el(
+    'div', {},
+    el('div', { class: 'field-row' },
+      field('Staff member', staffSelect),
+      field('Leave type', typeSelect)),
+    el('div', { class: 'field-row' },
+      field('From', startInput),
+      field('To', endInput)),
+    el('div', { class: 'field-row' }, startHalfField, endHalfField),
+    field('Note', noteInput),
+  );
+
+  for (const control of [staffSelect, typeSelect, startInput, endInput, startHalfSelect, endHalfSelect]) {
+    control.addEventListener('change', refreshPreview);
+    control.addEventListener('input', refreshPreview);
+  }
+
+  // Keep the end date from silently sitting behind the start date.
+  startInput.addEventListener('change', () => {
+    if (endInput.value && endInput.value < startInput.value) endInput.value = startInput.value;
+    refreshPreview();
+  });
+
+  const body = el('div', {}, preview, formBody);
+  refreshPreview();
+
+  const submit = () => {
+    const draft = currentDraft();
+    const errors = validateBooking(draft);
+    const person = doc.staff.find((candidate) => candidate.id === draft.staffId);
+    if (person && !errors.length && bookingDays(draft, person, holidays, settings) === 0) {
+      errors.push('That range costs no days — it is entirely weekends or bank holidays.');
+    }
+    if (showErrors(formBody, errors)) return;
+
+    update((doc) => {
+      const record = {
+        id: booking?.id ?? newId('bk'),
+        staffId: draft.staffId,
+        typeId: draft.typeId,
+        start: draft.start,
+        end: draft.end,
+        startHalf: draft.startHalf,
+        endHalf: draft.start === draft.end ? 'none' : draft.endHalf,
+        note: (draft.note ?? '').trim(),
+      };
+      if (booking) {
+        const index = doc.bookings.findIndex((candidate) => candidate.id === booking.id);
+        doc.bookings[index] = record;
+      } else {
+        doc.bookings.push(record);
+      }
+    }, { message: isNew ? 'Leave booked.' : 'Booking updated.' });
+
+    handle.close();
+  };
+
+  const handle = modal(isNew ? 'Book leave' : 'Edit booking', body, {
+    actions: [
+      button('Cancel', () => handle.close(), { variant: 'ghost' }),
+      button(isNew ? 'Book' : 'Save', submit, { variant: 'primary' }),
+    ],
+  });
+}
+
+function renderBookings(state) {
+  const { doc, year, holidays, filters, today } = state;
+  const { settings } = doc;
+  const { start: yearStart, end: yearEnd } = leaveYearRange(year, settings);
+  const byId = new Map(doc.staff.map((person) => [person.id, person]));
+
+  const rows = doc.bookings
+    .filter((booking) => booking.end >= yearStart && booking.start <= yearEnd)
+    .filter((booking) => !filters.staffId || booking.staffId === filters.staffId)
+    .filter((booking) => !filters.typeId || booking.typeId === filters.typeId)
+    .filter((booking) => {
+      if (!filters.search) return true;
+      const person = byId.get(booking.staffId);
+      const haystack = `${person?.name ?? ''} ${booking.note ?? ''}`.toLowerCase();
+      return haystack.includes(filters.search.toLowerCase());
+    })
+    .map((booking) => {
+      const person = byId.get(booking.staffId);
+      return {
+        booking,
+        person,
+        days: bookingDays(booking, person, holidays, settings),
+        past: booking.end < today,
+      };
+    })
+    .sort((a, b) => (a.booking.start < b.booking.start ? 1 : -1));
+
+  const totalDays = rows
+    .filter((row) => findLeaveType(settings, row.booking.typeId)?.deductsAllowance)
+    .reduce((sum, row) => sum + row.days, 0);
+
+  const searchInput = el('input', {
+    class: 'input', type: 'search', value: filters.search, placeholder: 'Name or note',
+  });
+  searchInput.addEventListener('input', () => {
+    setView({ filters: { ...filters, search: searchInput.value } });
+    // Re-rendering replaces the node, so restore focus and caret position.
+    const restored = document.querySelector('.filters input[type="search"]');
+    if (restored) {
+      restored.focus();
+      restored.setSelectionRange(restored.value.length, restored.value.length);
+    }
+  });
+
+  return el(
+    'div', {},
+    section(
+      `Leave in ${year}`,
+      [button('Book leave', () => openBookingDialog(null, state), { variant: 'primary' })],
+
+      el(
+        'div', { class: 'filters' },
+        field('Staff member', select(
+          [{ value: '', label: 'Everyone' }, ...doc.staff.map((p) => ({ value: p.id, label: p.name }))],
+          filters.staffId,
+          (value) => setView({ filters: { ...filters, staffId: value } }),
+        )),
+        field('Type', select(
+          [{ value: '', label: 'All types' }, ...settings.leaveTypes.map((t) => ({ value: t.id, label: t.label }))],
+          filters.typeId,
+          (value) => setView({ filters: { ...filters, typeId: value } }),
+        )),
+        field('Search', searchInput),
+        (filters.staffId || filters.typeId || filters.search)
+          && el('div', { class: 'field' }, el('label', { class: 'field-label' }, ' '),
+            button('Clear', () => setView({ filters: { staffId: '', typeId: '', search: '' } }))),
+      ),
+
+      el('p', { class: 'panel-note' },
+        `${rows.length} ${rows.length === 1 ? 'booking' : 'bookings'}`,
+        totalDays > 0 ? `, ${formatDays(totalDays)} days against allowances.` : '.'),
+
+      table(
+        [
+          {
+            header: 'Who',
+            cell: (row) => el('span', { class: 'strong' }, row.person?.name ?? '—'),
+          },
+          { header: 'Type', cell: (row) => leaveTypeSwatch(settings, row.booking.typeId) },
+          {
+            header: 'Dates',
+            cell: (row) => el(
+              'div', {},
+              el('div', { class: 'nowrap' }, formatRange(row.booking.start, row.booking.end)),
+              (row.booking.startHalf !== 'none' || row.booking.endHalf !== 'none')
+                && el('div', { class: 'small muted' },
+                  row.booking.start === row.booking.end
+                    ? (row.booking.startHalf === 'am' ? 'Morning only' : 'Afternoon only')
+                    : [
+                      row.booking.startHalf !== 'none' && 'starts midday',
+                      row.booking.endHalf !== 'none' && 'ends midday',
+                    ].filter(Boolean).join(', ')),
+            ),
+          },
+          { header: 'Days', align: 'right', cell: (row) => el('span', { class: 'num strong' }, formatDays(row.days)) },
+          {
+            header: 'Status',
+            cell: (row) => (row.past ? pill('Taken', 'neutral') : pill('Booked', 'ok')),
+          },
+          {
+            header: 'Note',
+            cell: (row) => (row.booking.note
+              ? el('span', { class: 'small muted' }, row.booking.note)
+              : el('span', { class: 'faint' }, '—')),
+          },
+          {
+            header: '',
+            align: 'right',
+            cell: (row) => el(
+              'div', { class: 'row-actions' },
+              button('Edit', () => openBookingDialog(row.booking, state), { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+              button('Delete', async () => {
+                const ok = await confirmDialog(
+                  'Delete this booking?',
+                  `${row.person?.name ?? 'This person'}, ${formatRange(row.booking.start, row.booking.end)} `
+                  + `(${formatDays(row.days)} days). This cannot be undone.`,
+                  { confirmLabel: 'Delete', danger: true },
+                );
+                if (!ok) return;
+                update((doc) => {
+                  doc.bookings = doc.bookings.filter((candidate) => candidate.id !== row.booking.id);
+                }, { message: 'Booking deleted.', tone: 'warn' });
+              }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+            ),
+          },
+        ],
+        rows,
+        {
+          rowKey: (row) => row.booking.id,
+          empty: doc.bookings.length
+            ? 'No bookings match these filters.'
+            : `No leave booked for ${year} yet.`,
+        },
+      ),
+    ),
+  );
+}
+
+/* ---- src/ui/dashboard.js ---- */
+/**
+ * Dashboard: where everyone stands this leave year, and what is coming up.
+ */
+
+
+
+
+
+
+
+
+
+function stat(label, value, sub = null) {
+  return el(
+    'div', { class: 'stat' },
+    el('div', { class: 'stat-label' }, label),
+    el('div', { class: 'stat-value' }, value),
+    sub && el('div', { class: 'stat-sub' }, sub),
+  );
+}
+
+/** A small bar showing the share of the allowance used. */
+function meter(balance) {
+  const used = balance.allowance > 0 ? balance.used / balance.allowance : 0;
+  const clamped = Math.max(0, Math.min(1, used));
+  const tone = balance.remaining < 0 ? ' is-full' : used > 0.85 ? ' is-high' : '';
+  return el(
+    'div', { class: 'meter', title: `${formatDays(balance.used)} of ${formatDays(balance.allowance)} days used` },
+    el('div', { class: `meter-fill${tone}`, style: { width: `${clamped * 100}%` } }),
+  );
+}
+
+function remainingPill(balance) {
+  if (balance.overBooked) return pill(`${formatDays(balance.remaining)} over`, 'danger');
+  if (balance.remaining === 0) return pill('All used', 'neutral');
+  if (balance.carry.atRisk > 0) return pill(`${formatDays(balance.carry.atRisk)} expiring`, 'warn');
+  return pill(`${formatDays(balance.remaining)} left`, 'ok');
+}
+
+function renderDashboard(state) {
+  const { doc, year, holidays, today } = state;
+  const { settings } = doc;
+  const staff = activeStaff(doc);
+  const balances = balancesFor(staff, year, doc.bookings, settings, holidays, today);
+  const byId = new Map(staff.map((person) => [person.id, person]));
+
+  const totals = balances.reduce(
+    (acc, balance) => ({
+      allowance: acc.allowance + balance.allowance,
+      used: acc.used + balance.used,
+      remaining: acc.remaining + balance.remaining,
+      atRisk: acc.atRisk + balance.carry.atRisk,
+    }),
+    { allowance: 0, used: 0, remaining: 0, atRisk: 0 },
+  );
+
+  const { start: yearStart, end: yearEnd } = leaveYearRange(year, settings);
+  const horizon = addDays(today, 30);
+
+  // Everything happening in the next 30 days, so nobody is caught out by cover.
+  const upcoming = [];
+  for (const booking of doc.bookings) {
+    const person = byId.get(booking.staffId);
+    if (!person) continue;
+    const days = expandBooking(booking, person, holidays, settings)
+      .filter((day) => day.date >= today && day.date <= horizon);
+    if (days.length) {
+      upcoming.push({ booking, person, next: days[0].date, days: days.reduce((n, d) => n + d.amount, 0) });
+    }
+  }
+  upcoming.sort((a, b) => (a.next < b.next ? -1 : 1));
+
+  const inYear = doc.bookings.filter((b) => b.end >= yearStart && b.start <= yearEnd);
+  const clashes = findClashes(inYear, staff, settings, holidays, year)
+    .filter((clash) => clash.date >= today);
+
+  return el(
+    'div', {},
+
+    !staff.length && el(
+      'div', { class: 'banner banner-info' },
+      'No staff yet. ',
+      button('Add the first person', () => go('staff'), { variant: 'primary', class: 'btn btn-primary btn-sm' }),
+    ),
+
+    el(
+      'div', { class: 'card-grid' },
+      stat('Staff', String(staff.length), staff.length === 1 ? 'active' : 'active people'),
+      stat('Days allowed', formatDays(totals.allowance), `across the team in ${year}`),
+      stat('Days used', formatDays(totals.used), 'taken or booked'),
+      stat('Days left', formatDays(totals.remaining), 'still to book'),
+      totals.atRisk > 0 && stat('Expiring', formatDays(totals.atRisk), 'carried-over days at risk'),
+    ),
+
+    section(
+      `Balances for ${year}`,
+      [
+        button('Manage staff', () => go('staff')),
+        button('Book leave', () => openBookingDialog(null, state), { variant: 'primary' }),
+      ],
+      el('p', { class: 'panel-note' },
+        'Allowance is 23 days plus bank holidays, so bank holidays are never deducted. '
+        + 'Half-days count as 0.5.'),
+      table(
+        [
+          {
+            header: 'Name',
+            cell: (b) => el('span', { class: 'strong' }, byId.get(b.staffId)?.name ?? '—'),
+          },
+          { header: 'Entitlement', align: 'right', cell: (b) => el('span', { class: 'num' }, formatDays(b.entitlement)) },
+          {
+            header: 'Carried in',
+            align: 'right',
+            cell: (b) => (b.carriedIn
+              ? el('span', { class: 'num', title: b.carry.lapsed ? `${formatDays(b.carry.lapsed)} lapsed unused` : null },
+                formatDays(b.carriedIn),
+                b.carry.lapsed > 0 && el('span', { class: 'faint small' }, ` (−${formatDays(b.carry.lapsed)})`))
+              : el('span', { class: 'faint' }, '—')),
+          },
+          { header: 'Total', align: 'right', cell: (b) => el('span', { class: 'num strong' }, formatDays(b.allowance)) },
+          { header: 'Taken', align: 'right', cell: (b) => el('span', { class: 'num' }, formatDays(b.taken)) },
+          { header: 'Booked', align: 'right', cell: (b) => el('span', { class: 'num' }, formatDays(b.booked)) },
+          {
+            header: 'Remaining',
+            align: 'right',
+            cell: (b) => el('span', { class: 'num strong' }, formatDays(b.remaining)),
+          },
+          { header: 'Used', cell: (b) => meter(b) },
+          { header: 'Status', cell: (b) => remainingPill(b) },
+        ],
+        balances,
+        { rowKey: (b) => b.staffId, empty: 'No active staff. Add people on the Staff tab.' },
+      ),
+    ),
+
+    section(
+      'Next 30 days',
+      [button('See wallchart', () => go('wallchart'))],
+      upcoming.length
+        ? table(
+          [
+            { header: 'Who', cell: (row) => el('span', { class: 'strong' }, row.person.name) },
+            { header: 'Type', cell: (row) => leaveTypeSwatch(settings, row.booking.typeId) },
+            { header: 'Dates', cell: (row) => el('span', { class: 'nowrap' }, formatRange(row.booking.start, row.booking.end)) },
+            { header: 'Days in window', align: 'right', cell: (row) => el('span', { class: 'num' }, formatDays(row.days)) },
+          ],
+          upcoming,
+          { empty: 'Nobody is off in the next 30 days.' },
+        )
+        : el('p', { class: 'empty' }, 'Nobody is off in the next 30 days.'),
+    ),
+
+    clashes.length > 0 && section(
+      'Days with more than one person off',
+      [button('Open wallchart', () => setView({ view: 'wallchart', month: Number(clashes[0].date.slice(5, 7)) }))],
+      el('p', { class: 'panel-note' },
+        'Not necessarily a problem — just the days worth checking cover for.'),
+      table(
+        [
+          { header: 'Date', cell: (clash) => el('span', { class: 'nowrap' }, formatShort(clash.date)) },
+          { header: 'Who', cell: (clash) => clash.staff.map((person) => person.name).join(', ') },
+        ],
+        clashes.slice(0, 20),
+        { empty: 'No overlaps.' },
+      ),
+      clashes.length > 20 && el('p', { class: 'small muted' }, `and ${clashes.length - 20} more.`),
+    ),
+  );
+}
+
+/* ---- src/ui/wallchart.js ---- */
+/**
+ * Wallchart: staff down the side, days of the month across the top.
+ *
+ * This is the view for answering "who is off that week, and is anyone covering?" at a
+ * glance. It prints on one landscape page, which is the point — it is meant to go on a
+ * wall as well as a screen.
+ */
+
+
+
+
+
+
+
+
+
+const isWeekend = (date) => [SATURDAY, SUNDAY].includes(dayOfWeek(date));
+
+function renderWallchart(state) {
+  const { doc, year, month, holidays, today } = state;
+  const { settings } = doc;
+  const staff = activeStaff(doc);
+
+  const dayCount = daysInMonth(year, month);
+  const dates = Array.from({ length: dayCount }, (_, index) => iso(year, month, index + 1));
+
+  // date -> { amount, period, type } for each person, built once per render.
+  const marksByStaff = new Map();
+  for (const person of staff) {
+    const marks = new Map();
+    for (const booking of doc.bookings) {
+      if (booking.staffId !== person.id) continue;
+      if (booking.end < dates[0] || booking.start > dates[dayCount - 1]) continue;
+      for (const day of expandBooking(booking, person, holidays, settings)) {
+        if (day.date >= dates[0] && day.date <= dates[dayCount - 1]) {
+          marks.set(day.date, { ...day, type: findLeaveType(settings, booking.typeId), booking });
+        }
+      }
+    }
+    marksByStaff.set(person.id, marks);
+  }
+
+  const headerCells = dates.map((date) => {
+    const holidayName = holidays.get(date);
+    const classes = [
+      'wc-day',
+      isWeekend(date) ? 'is-weekend' : '',
+      holidayName ? 'is-holiday' : '',
+      date === today ? 'is-today' : '',
+    ].filter(Boolean).join(' ');
+
+    return el(
+      'th', { class: classes, scope: 'col', title: holidayName ?? formatShort(date) },
+      el('div', { class: 'wc-dow' }, WEEKDAYS.find((w) => w.index === dayOfWeek(date)).short.charAt(0)),
+      el('div', { class: 'wc-dom' }, String(Number(date.slice(8, 10)))),
+    );
+  });
+
+  const rows = staff.map((person) => {
+    const marks = marksByStaff.get(person.id);
+    const balance = balanceFor(person, year, doc.bookings, settings, holidays, today);
+    const monthTotal = [...marks.values()]
+      .filter((mark) => mark.type?.deductsAllowance)
+      .reduce((sum, mark) => sum + mark.amount, 0);
+
+    return el(
+      'tr', {},
+      el('th', { class: 'wc-name', scope: 'row' }, person.name),
+      dates.map((date) => {
+        const holidayName = holidays.get(date);
+        const mark = marks.get(date);
+        const classes = [
+          'wc-day',
+          isWeekend(date) ? 'is-weekend' : '',
+          holidayName ? 'is-holiday' : '',
+          date === today ? 'is-today' : '',
+        ].filter(Boolean).join(' ');
+
+        if (!mark) {
+          return el('td', { class: classes, title: holidayName ? `${formatShort(date)} — ${holidayName}` : null });
+        }
+
+        const period = mark.period === 'am' ? 'is-half-am' : mark.period === 'pm' ? 'is-half-pm' : 'is-full';
+        const label = mark.period === 'full' ? '' : mark.period === 'am' ? ' (morning)' : ' (afternoon)';
+        return el(
+          'td',
+          { class: classes, title: `${person.name} — ${mark.type?.label ?? 'Leave'}, ${formatShort(date)}${label}` },
+          el('span', {
+            class: `wc-mark ${period}`,
+            style: { color: `var(${mark.type?.colour ?? '--leave-other'})` },
+          }),
+        );
+      }),
+      el('td', { class: 'wc-total' }, formatDays(monthTotal)),
+      el('td', { class: 'wc-total muted' }, formatDays(balance.remaining)),
+    );
+  });
+
+  const monthHolidays = holidaysForYear(year, settings.holidayOverrides)
+    .filter((holiday) => Number(holiday.date.slice(5, 7)) === month);
+
+  const goMonth = (delta) => {
+    let nextMonth = month + delta;
+    let nextYear = year;
+    if (nextMonth < 1) { nextMonth = 12; nextYear -= 1; }
+    if (nextMonth > 12) { nextMonth = 1; nextYear += 1; }
+    setView({ month: nextMonth, year: nextYear });
+  };
+
+  return el(
+    'div', {},
+    section(
+      `${MONTH_NAMES[month - 1]} ${year}`,
+      [
+        el('div', { class: 'month-nav' },
+          button('‹', () => goMonth(-1), { 'aria-label': 'Previous month' }),
+          select(
+            MONTH_NAMES.map((name, i) => ({ value: String(i + 1), label: name })),
+            String(month),
+            (value) => setView({ month: Number(value) }),
+            { style: 'width:auto' },
+          ),
+          button('›', () => goMonth(1), { 'aria-label': 'Next month' })),
+        button('Today', () => setView({ year: Number(today.slice(0, 4)), month: Number(today.slice(5, 7)) })),
+        button('Print', () => window.print()),
+      ],
+
+      staff.length
+        ? el(
+          'div', { class: 'wallchart-scroll' },
+          el(
+            'table', { class: 'wallchart' },
+            el('thead', {}, el(
+              'tr', {},
+              el('th', { class: 'wc-name', scope: 'col' }, 'Staff'),
+              headerCells,
+              el('th', { class: 'wc-total' }, 'Month'),
+              el('th', { class: 'wc-total' }, 'Left'),
+            )),
+            el('tbody', {}, rows),
+          ),
+        )
+        : el('p', { class: 'empty' }, 'No active staff to show.'),
+
+      el(
+        'div', { class: 'legend' },
+        settings.leaveTypes.map((type) => el(
+          'span', { class: 'legend-item' },
+          el('span', { class: 'legend-box', style: { background: `var(${type.colour})` } }),
+          type.label,
+        )),
+        el('span', { class: 'legend-item' },
+          el('span', { class: 'legend-box', style: { background: 'var(--weekend-bg)' } }), 'Weekend'),
+        el('span', { class: 'legend-item' },
+          el('span', { class: 'legend-box', style: { background: 'var(--holiday-bg)' } }), 'Bank holiday'),
+        el('span', { class: 'legend-item' }, 'Half-days are shown as half-height blocks.'),
+      ),
+    ),
+
+    monthHolidays.length > 0 && section(
+      `Bank holidays in ${MONTH_NAMES[month - 1]}`,
+      null,
+      el('ul', { class: 'holiday-list' }, monthHolidays.map((holiday) => el(
+        'li', {},
+        el('span', { class: 'holiday-date' }, formatShort(holiday.date)),
+        el('span', { class: 'holiday-name' }, holiday.name),
+        el('span', { class: 'small faint' }, 'not deducted'),
+      ))),
+    ),
+  );
+}
+
+/* ---- src/ui/staff.js ---- */
+/**
+ * Staff screen: who is tracked, what they are entitled to, and the year-end rollover.
+ */
+
+
+
+
+
+
+
+function workingDaysLabel(person, settings) {
+  const days = workingDaysFor(person, settings);
+  const standard = [1, 2, 3, 4, 5];
+  const isStandard = days.length === 5 && standard.every((d) => days.includes(d));
+  if (isStandard) return 'Mon–Fri';
+  return WEEKDAYS.filter((day) => days.includes(day.index)).map((day) => day.short).join(', ');
+}
+
+/** The add/edit form. `person` is null when adding. */
+function staffForm(person, year) {
+  const { settings } = state.doc;
+  const isNew = !person;
+  const draft = person ?? makeStaff('', settings, year);
+  const allowance = draft.allowances[String(year)] ?? {
+    entitlement: settings.defaultAllowance, carriedIn: 0, adjustment: 0, note: '',
+  };
+  const selectedDays = new Set(workingDaysFor(draft, settings));
+
+  const nameInput = el('input', { class: 'input', name: 'name', value: draft.name, required: true, maxLength: 80 });
+
+  const dayChecks = WEEKDAYS.map((day) => el(
+    'label', { class: 'checkbox-label' },
+    el('input', {
+      type: 'checkbox',
+      name: 'workingDays',
+      value: String(day.index),
+      checked: selectedDays.has(day.index),
+      'data-group': 'workingDays',
+    }),
+    day.short,
+  ));
+
+  const entitlementInput = el('input', {
+    class: 'input', name: 'entitlement', type: 'number', step: '0.5', min: '0', max: '365',
+    value: String(allowance.entitlement),
+  });
+
+  const startDateInput = el('input', { class: 'input', name: 'startDate', type: 'date', value: draft.startDate });
+  const endDateInput = el('input', { class: 'input', name: 'endDate', type: 'date', value: draft.endDate });
+
+  const proRataButton = button('Suggest pro-rata', () => {
+    const candidate = {
+      ...draft,
+      startDate: startDateInput.value,
+      endDate: endDateInput.value,
+      workingDays: [...form.querySelectorAll('[name="workingDays"]:checked')].map((box) => Number(box.value)),
+    };
+    const suggested = proRataEntitlement(candidate, year, settings, settings.defaultAllowance);
+    entitlementInput.value = String(suggested);
+  }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' });
+
+  const form = el(
+    'div', {},
+    field('Name', nameInput),
+    el('div', { class: 'field-row' },
+      field('Job title', el('input', { class: 'input', name: 'jobTitle', value: draft.jobTitle, maxLength: 80 })),
+      field('Email', el('input', { class: 'input', name: 'email', type: 'email', value: draft.email, maxLength: 120 }))),
+
+    el('div', { class: 'field' },
+      el('label', { class: 'field-label' }, 'Working days'),
+      el('div', { class: 'checkbox-row' }, dayChecks),
+      el('p', { class: 'field-hint' },
+        'Days annual leave is deducted for. Leave this as Mon–Fri even for staff who work '
+        + 'the occasional Saturday, since those Saturdays are overtime rather than leave.')),
+
+    el('div', { class: 'field-row' },
+      field('Start date', startDateInput, 'Only needed for someone who joined part-way through a year.'),
+      field('Leaving date', endDateInput, 'Leave blank for current staff.')),
+
+    el('hr', { style: { border: 0, borderTop: '1px solid var(--border)', margin: '1rem 0' } }),
+    el('h3', { class: 'field-label' }, `Allowance for ${year}`),
+
+    el('div', { class: 'field-row' },
+      field('Entitlement (days)', entitlementInput, null),
+      field('Carried in', el('input', {
+        class: 'input', name: 'carriedIn', type: 'number', step: '0.5', min: '0',
+        value: String(allowance.carriedIn),
+      }), 'Days brought forward from last year.'),
+      field('Adjustment', el('input', {
+        class: 'input', name: 'adjustment', type: 'number', step: '0.5',
+        value: String(allowance.adjustment),
+      }), 'Any extra or deducted days, e.g. long-service.')),
+
+    el('div', { style: { marginTop: '-0.5rem', marginBottom: '0.85rem' } }, proRataButton),
+
+    field('Note', el('textarea', { class: 'input', name: 'note', maxLength: 300 }, allowance.note)),
+  );
+
+  // textarea value has to be set as a property, not as a child, to survive re-render.
+  form.querySelector('[name="note"]').value = allowance.note ?? '';
+
+  return { form, draft, isNew };
+}
+
+function openStaffDialog(person, year) {
+  const { form, draft, isNew } = staffForm(person, year);
+
+  const submit = () => {
+    const values = readForm(form);
+    const errors = [];
+    if (!values.name?.trim()) errors.push('Enter a name.');
+    const workingDays = (values.workingDays ?? []).map(Number);
+    if (!workingDays.length) errors.push('Choose at least one working day.');
+    if (values.startDate && values.endDate && values.endDate < values.startDate) {
+      errors.push('The leaving date is before the start date.');
+    }
+    if (showErrors(form, errors)) return;
+
+    update((doc) => {
+      const target = isNew
+        ? (doc.staff[doc.staff.push({ ...draft, id: newId('staff'), allowances: {} }) - 1])
+        : doc.staff.find((candidate) => candidate.id === person.id);
+
+      target.name = values.name.trim();
+      target.jobTitle = values.jobTitle.trim();
+      target.email = values.email.trim();
+      target.workingDays = workingDays.sort();
+      target.startDate = values.startDate;
+      target.endDate = values.endDate;
+
+      const record = ensureAllowance(target, year, doc.settings);
+      record.entitlement = Number(values.entitlement) || 0;
+      record.carriedIn = Number(values.carriedIn) || 0;
+      record.adjustment = Number(values.adjustment) || 0;
+      record.note = values.note.trim();
+    }, { message: isNew ? `${values.name.trim()} added.` : 'Staff details saved.' });
+
+    handle.close();
+  };
+
+  const handle = modal(isNew ? 'Add staff member' : `Edit ${person.name}`, form, {
+    actions: [
+      button('Cancel', () => handle.close(), { variant: 'ghost' }),
+      button(isNew ? 'Add' : 'Save', submit, { variant: 'primary' }),
+    ],
+  });
+}
+
+/**
+ * Year-end rollover. Creates next year's allowance for everyone, carrying forward what
+ * is left up to the cap, and shows exactly what it will do before committing.
+ */
+function openRolloverDialog(state) {
+  const { doc, year, holidays, today } = state;
+  const nextYear = year + 1;
+  const active = doc.staff.filter((person) => !person.archived);
+
+  const rows = active.map((person) => {
+    const balance = balanceFor(person, year, doc.bookings, doc.settings, holidays, today);
+    const existing = person.allowances[String(nextYear)];
+    return {
+      person,
+      remaining: balance.remaining,
+      carry: carryOverFor(balance, doc.settings),
+      existing,
+    };
+  });
+
+  const body = el(
+    'div', {},
+    el('p', {},
+      `This sets up ${nextYear} for everyone: a ${formatDays(doc.settings.defaultAllowance)}-day entitlement, `
+      + `plus whatever they have left from ${year} up to the ${formatDays(doc.settings.carryOverCap)}-day carry-over cap.`),
+    table(
+      [
+        { header: 'Name', cell: (row) => row.person.name },
+        { header: `Left in ${year}`, align: 'right', cell: (row) => el('span', { class: 'num' }, formatDays(row.remaining)) },
+        { header: `Carries into ${nextYear}`, align: 'right', cell: (row) => el('span', { class: 'num strong' }, formatDays(row.carry)) },
+        {
+          header: '',
+          cell: (row) => (row.existing
+            ? pill('will be overwritten', 'warn')
+            : el('span', { class: 'faint small' }, 'new')),
+        },
+      ],
+      rows,
+      { empty: 'No active staff to roll over.' },
+    ),
+  );
+
+  const handle = modal(`Roll over into ${nextYear}`, body, {
+    wide: true,
+    actions: [
+      button('Cancel', () => handle.close(), { variant: 'ghost' }),
+      button(`Set up ${nextYear}`, () => {
+        update((doc) => {
+          for (const row of rows) {
+            const target = doc.staff.find((candidate) => candidate.id === row.person.id);
+            const record = ensureAllowance(target, nextYear, doc.settings);
+            record.entitlement = doc.settings.defaultAllowance;
+            record.carriedIn = row.carry;
+          }
+        }, { message: `${nextYear} set up for ${rows.length} staff.` });
+        handle.close();
+      }, { variant: 'primary' }),
+    ],
+  });
+}
+
+function renderStaff(state) {
+  const { doc, year, holidays, today } = state;
+  const { settings } = doc;
+
+  const active = doc.staff.filter((person) => !person.archived);
+  const archived = doc.staff.filter((person) => person.archived);
+
+  const columns = [
+    {
+      header: 'Name',
+      cell: (person) => el(
+        'div', {},
+        el('div', { class: 'strong' }, person.name),
+        person.jobTitle && el('div', { class: 'small muted' }, person.jobTitle),
+      ),
+    },
+    { header: 'Working days', cell: (person) => el('span', { class: 'nowrap' }, workingDaysLabel(person, settings)) },
+    {
+      header: `${year} entitlement`,
+      align: 'right',
+      cell: (person) => {
+        const record = person.allowances[String(year)];
+        return record
+          ? el('span', { class: 'num' }, formatDays(record.entitlement))
+          : el('span', { class: 'faint', title: `No allowance set for ${year}; the default is used.` },
+            formatDays(settings.defaultAllowance), ' *');
+      },
+    },
+    {
+      header: 'Remaining',
+      align: 'right',
+      cell: (person) => {
+        const balance = balanceFor(person, year, doc.bookings, settings, holidays, today);
+        return el('span', { class: `num strong${balance.overBooked ? ' ' : ''}` }, formatDays(balance.remaining));
+      },
+    },
+    {
+      header: 'Dates',
+      cell: (person) => {
+        if (!person.startDate && !person.endDate) return el('span', { class: 'faint' }, '—');
+        const parts = [];
+        if (person.startDate) parts.push(`from ${formatShort(person.startDate)}`);
+        if (person.endDate) parts.push(`until ${formatShort(person.endDate)}`);
+        return el('span', { class: 'small muted nowrap' }, parts.join(', '));
+      },
+    },
+    {
+      header: '',
+      align: 'right',
+      cell: (person) => el(
+        'div', { class: 'row-actions' },
+        button('Edit', () => openStaffDialog(person, year), { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+        button(person.archived ? 'Restore' : 'Archive', async () => {
+          if (!person.archived) {
+            const ok = await confirmDialog(
+              `Archive ${person.name}?`,
+              'They will be hidden from the dashboard and wallchart, but their leave history is kept. '
+              + 'You can restore them at any time.',
+              { confirmLabel: 'Archive' },
+            );
+            if (!ok) return;
+          }
+          update((doc) => {
+            const target = doc.staff.find((candidate) => candidate.id === person.id);
+            target.archived = !target.archived;
+          }, { message: person.archived ? `${person.name} restored.` : `${person.name} archived.` });
+        }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+        button('Delete', async () => {
+          const count = doc.bookings.filter((booking) => booking.staffId === person.id).length;
+          const ok = await confirmDialog(
+            `Delete ${person.name}?`,
+            count
+              ? `This also deletes their ${count} leave ${count === 1 ? 'booking' : 'bookings'}. `
+                + 'Archiving keeps the history instead. This cannot be undone.'
+              : 'This cannot be undone.',
+            { confirmLabel: 'Delete', danger: true },
+          );
+          if (!ok) return;
+          update((doc) => {
+            doc.staff = doc.staff.filter((candidate) => candidate.id !== person.id);
+            doc.bookings = doc.bookings.filter((booking) => booking.staffId !== person.id);
+          }, { message: `${person.name} deleted.`, tone: 'warn' });
+        }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+      ),
+    },
+  ];
+
+  return el(
+    'div', {},
+    section(
+      'Staff',
+      [
+        button(`Roll over into ${year + 1}`, () => openRolloverDialog(state)),
+        button('Add staff member', () => openStaffDialog(null, year), { variant: 'primary' }),
+      ],
+      el('p', { class: 'panel-note' },
+        'Everyone is on Mon–Fri for leave purposes. Saturdays worked are overtime and are '
+        + 'not tracked here.'),
+      table(columns, active, { rowKey: (person) => person.id, empty: 'No staff yet.' }),
+      active.some((person) => !person.allowances[String(year)])
+        && el('p', { class: 'small muted', style: { marginTop: '0.6rem' } },
+          `* No allowance has been set for ${year} yet, so the ${formatDays(settings.defaultAllowance)}-day `
+          + 'default is being used. Edit the person, or use the rollover button, to fix it in place.'),
+    ),
+
+    archived.length > 0 && section(
+      `Archived (${archived.length})`,
+      null,
+      table(columns, archived, { rowKey: (person) => person.id }),
+    ),
+  );
+}
+
+/* ---- src/core/ics.js ---- */
+/**
+ * iCalendar (.ics) export, so booked leave can be dropped into Outlook or Google
+ * Calendar. Written by hand rather than with a library — the format is small and this
+ * keeps the app dependency-free.
+ */
+
+
+
+/** iCalendar requires CRLF line endings, and lines folded at 75 octets. */
+const CRLF = '\r\n';
+
+/** Escape the characters that carry meaning inside a property value. */
+function escapeText(value) {
+  return String(value)
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
+/**
+ * Fold a content line to 75 octets, continuing with a leading space. Folding counts
+ * bytes rather than characters, so a name with an accent in it cannot push a line over.
+ */
+function fold(line) {
+  const encoder = new TextEncoder();
+  if (encoder.encode(line).length <= 75) return line;
+
+  const parts = [];
+  let current = '';
+  let currentBytes = 0;
+  // The continuation space costs a byte, so subsequent lines get 74 of content.
+  let limit = 75;
+
+  for (const char of line) {
+    const size = encoder.encode(char).length;
+    if (currentBytes + size > limit) {
+      parts.push(current);
+      current = '';
+      currentBytes = 0;
+      limit = 74;
+    }
+    current += char;
+    currentBytes += size;
+  }
+  if (current) parts.push(current);
+  return parts.join(`${CRLF} `);
+}
+
+const dateOnly = (isoDate) => isoDate.replace(/-/g, '');
+
+function timestamp(date = new Date()) {
+  return `${date.toISOString().replace(/[-:]/g, '').split('.')[0]}Z`;
+}
+
+/**
+ * Build an .ics document from bookings.
+ *
+ * Events are all-day. DTEND in iCalendar is exclusive, so a booking ending on the 7th
+ * is written as DTEND 8th — getting this wrong is the classic off-by-one that makes
+ * imported holidays look a day short.
+ */
+function buildIcs(bookings, { staffById, leaveTypes = [], calendarName = 'Annual leave', now = new Date() } = {}) {
+  const typeLabel = (typeId) => leaveTypes.find((type) => type.id === typeId)?.label ?? 'Leave';
+  const stamp = timestamp(now);
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Arrow Motor Company//Holiday Tracker//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${escapeText(calendarName)}`,
+  ];
+
+  for (const booking of bookings) {
+    const person = staffById.get(booking.staffId);
+    if (!person) continue;
+
+    const half = booking.start === booking.end && booking.startHalf !== 'none'
+      ? (booking.startHalf === 'am' ? ' (AM)' : ' (PM)')
+      : '';
+    const summary = `${person.name} — ${typeLabel(booking.typeId)}${half}`;
+
+    const description = [
+      booking.startHalf !== 'none' && booking.start !== booking.end && 'Starts from midday.',
+      booking.endHalf !== 'none' && booking.start !== booking.end && 'Ends at midday.',
+      booking.note,
+    ].filter(Boolean).join(' ');
+
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${booking.id}@arrow-holiday-tracker`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${dateOnly(booking.start)}`,
+      // Exclusive end date: add one day to the last day actually off.
+      `DTEND;VALUE=DATE:${dateOnly(addDays(booking.end, 1))}`,
+      `SUMMARY:${escapeText(summary)}`,
+      description ? `DESCRIPTION:${escapeText(description)}` : null,
+      'TRANSP:TRANSPARENT',
+      'END:VEVENT',
+    );
+  }
+
+  lines.push('END:VCALENDAR');
+  return lines.filter(Boolean).map(fold).join(CRLF) + CRLF;
+}
+
+/** A human-readable summary of what an export will contain. */
+function describeIcs(bookings, staffById) {
+  const people = new Set(bookings.map((b) => b.staffId).filter((id) => staffById.has(id)));
+  if (!bookings.length) return 'Nothing to export.';
+  const range = bookings.reduce(
+    (acc, b) => ({ from: b.start < acc.from ? b.start : acc.from, to: b.end > acc.to ? b.end : acc.to }),
+    { from: bookings[0].start, to: bookings[0].end },
+  );
+  return `${bookings.length} ${bookings.length === 1 ? 'booking' : 'bookings'} for `
+    + `${people.size} ${people.size === 1 ? 'person' : 'people'}, `
+    + `${formatShort(range.from)} to ${formatShort(range.to)}.`;
+}
+
+/* ---- src/core/csv.js ---- */
+/**
+ * CSV export, for anyone who wants the figures in a spreadsheet — payroll, or a record
+ * outside the browser.
+ */
+
+
+
+
+/** Quote a field only when it needs it, and double any embedded quotes. */
+function cell(value) {
+  const text = value === null || value === undefined ? '' : String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+/** UTF-8 byte order mark. Without it Excel mangles any non-ASCII character in a name. */
+const BOM = '\ufeff';
+
+function toCsv(rows) {
+  return `${BOM}${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
+}
+
+/** One row per person: entitlement, carry-over, what they have used and what is left. */
+function balancesCsv(staff, year, bookings, settings, holidays, asOf) {
+  const balances = balancesFor(staff, year, bookings, settings, holidays, asOf);
+  const extraTypes = settings.leaveTypes.filter((type) => !type.deductsAllowance);
+
+  const header = [
+    'Name', 'Job title', 'Leave year', 'Entitlement', 'Carried in', 'Adjustment',
+    'Total allowance', 'Taken', 'Booked', 'Used', 'Remaining', 'Carry-over lapsed',
+    ...extraTypes.map((type) => `${type.label} (days)`),
+    'Note',
+  ];
+
+  const rows = balances.map((balance) => {
+    const person = staff.find((candidate) => candidate.id === balance.staffId);
+    return [
+      person?.name ?? '',
+      person?.jobTitle ?? '',
+      year,
+      formatDays(balance.entitlement),
+      formatDays(balance.carriedIn),
+      formatDays(balance.adjustment),
+      formatDays(balance.allowance),
+      formatDays(balance.taken),
+      formatDays(balance.booked),
+      formatDays(balance.used),
+      formatDays(balance.remaining),
+      formatDays(balance.carry.lapsed),
+      ...extraTypes.map((type) => formatDays(balance.byType[type.id] ?? 0)),
+      balance.note,
+    ];
+  });
+
+  return toCsv([header, ...rows]);
+}
+
+/** One row per booking, with the day cost already worked out. */
+function bookingsCsv(bookings, staff, settings, holidays, { yearStart = null, yearEnd = null } = {}) {
+  const byId = new Map(staff.map((person) => [person.id, person]));
+  const typeLabel = (id) => settings.leaveTypes.find((type) => type.id === id)?.label ?? id;
+
+  const header = ['Name', 'Leave type', 'From', 'To', 'First day', 'Last day', 'Days', 'Deducts allowance', 'Note'];
+  const describeHalf = (value) => (value === 'am' ? 'Morning only' : value === 'pm' ? 'Afternoon only' : 'Full day');
+
+  const rows = bookings
+    .filter((booking) => (!yearStart || booking.end >= yearStart) && (!yearEnd || booking.start <= yearEnd))
+    .filter((booking) => byId.has(booking.staffId))
+    .sort((a, b) => (a.start < b.start ? -1 : 1))
+    .map((booking) => {
+      const person = byId.get(booking.staffId);
+      const type = settings.leaveTypes.find((candidate) => candidate.id === booking.typeId);
+      return [
+        person.name,
+        typeLabel(booking.typeId),
+        booking.start,
+        booking.end,
+        describeHalf(booking.startHalf),
+        booking.start === booking.end ? '' : describeHalf(booking.endHalf),
+        formatDays(bookingDays(booking, person, holidays, settings)),
+        type?.deductsAllowance ? 'Yes' : 'No',
+        booking.note ?? '',
+      ];
+    });
+
+  return toCsv([header, ...rows]);
+}
+
+/** One row per day actually taken — the most useful shape for payroll or auditing. */
+function daysCsv(bookings, staff, settings, holidays, { yearStart = null, yearEnd = null } = {}) {
+  const byId = new Map(staff.map((person) => [person.id, person]));
+  const typeLabel = (id) => settings.leaveTypes.find((type) => type.id === id)?.label ?? id;
+
+  const header = ['Date', 'Name', 'Leave type', 'Amount', 'Part of day'];
+  const rows = [];
+
+  for (const booking of bookings) {
+    const person = byId.get(booking.staffId);
+    if (!person) continue;
+    for (const day of expandBooking(booking, person, holidays, settings)) {
+      if (yearStart && day.date < yearStart) continue;
+      if (yearEnd && day.date > yearEnd) continue;
+      rows.push([
+        day.date,
+        person.name,
+        typeLabel(booking.typeId),
+        formatDays(day.amount),
+        day.period === 'full' ? 'Full day' : day.period === 'am' ? 'Morning' : 'Afternoon',
+      ]);
+    }
+  }
+
+  rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  return toCsv([header, ...rows]);
+}
+
+/* ---- src/ui/settings.js ---- */
+/**
+ * Settings: company policy, leave types, bank holiday overrides, and — most importantly
+ * — backup. The data lives only in this browser, so export/
+
+
+
+
+
+
+
+
+
+/* ------------------------------------------------------------------ policy -------- */
+
+function policyPanel(state) {
+  const { settings } = state.doc;
+
+  const form = el(
+    'div', {},
+    el('div', { class: 'field-row' },
+      field('Company name', el('input', { class: 'input', name: 'companyName', value: settings.companyName, maxLength: 80 })),
+      field('Location', el('input', { class: 'input', name: 'companyLocation', value: settings.companyLocation, maxLength: 120 }))),
+
+    el('div', { class: 'field-row' },
+      field(
+        'Default allowance (days)',
+        el('input', {
+          class: 'input', name: 'defaultAllowance', type: 'number', step: '0.5', min: '0', max: '365',
+          value: String(settings.defaultAllowance),
+        }),
+        'Used for new staff and new leave years. Bank holidays are on top of this.',
+      ),
+      field(
+        'Leave year starts',
+        select(
+          MONTH_NAMES.map((name, index) => ({ value: String(index + 1), label: name })),
+          String(settings.leaveYearStart.month),
+          null,
+          { name: 'leaveYearStartMonth' },
+        ),
+        'Currently January, so the leave year matches the calendar year.',
+      )),
+
+    el('div', { class: 'field-row' },
+      field(
+        'Carry-over cap (days)',
+        el('input', {
+          class: 'input', name: 'carryOverCap', type: 'number', step: '0.5', min: '0', max: '365',
+          value: String(settings.carryOverCap),
+        }),
+        'The most anyone can bring into the next year.',
+      ),
+      field(
+        'Carried days expire',
+        select(
+          [
+            { value: '', label: 'Never expire' },
+            ...MONTH_NAMES.map((name, index) => ({ value: String(index + 1), label: `End of ${name}` })),
+          ],
+          settings.carryOverExpiry ? String(settings.carryOverExpiry.month) : '',
+          null,
+          { name: 'carryOverExpiryMonth' },
+        ),
+        'Carried days are used before this year’s, and anything left lapses on this date.',
+      )),
+  );
+
+  const save = () => {
+    const values = readForm(form);
+    const errors = [];
+    const allowance = Number(values.defaultAllowance);
+    const cap = Number(values.carryOverCap);
+    if (!Number.isFinite(allowance) || allowance < 0) errors.push('Default allowance must be a number of days.');
+    if (!Number.isFinite(cap) || cap < 0) errors.push('Carry-over cap must be a number of days.');
+    if (!values.companyName.trim()) errors.push('Enter a company name.');
+    if (showErrors(form, errors)) return;
+
+    update((doc) => {
+      doc.settings.companyName = values.companyName.trim();
+      doc.settings.companyLocation = values.companyLocation.trim();
+      doc.settings.defaultAllowance = allowance;
+      doc.settings.carryOverCap = cap;
+      doc.settings.leaveYearStart = { month: Number(values.leaveYearStartMonth), day: 1 };
+
+      if (!values.carryOverExpiryMonth) {
+        doc.settings.carryOverExpiry = null;
+      } else {
+        const month = Number(values.carryOverExpiryMonth);
+        // "End of March" means the last day of March, whatever length it is.
+        doc.settings.carryOverExpiry = { month, day: new Date(Date.UTC(2001, month, 0)).getUTCDate() };
+      }
+    }, { message: 'Policy saved.' });
+  };
+
+  return section('Company policy', [button('Save policy', save, { variant: 'primary' })], form);
+}
+
+/* ------------------------------------------------------------- leave types -------- */
+
+function leaveTypesPanel(state) {
+  const { settings } = state.doc;
+
+  const openTypeDialog = (type) => {
+    const isNew = !type;
+    const colours = [
+      { value: '--leave-annual', label: 'Blue' },
+      { value: '--leave-sick', label: 'Amber' },
+      { value: '--leave-unpaid', label: 'Grey' },
+      { value: '--leave-toil', label: 'Teal' },
+      { value: '--leave-other', label: 'Purple' },
+    ];
+
+    const form = el(
+      'div', {},
+      field('Name', el('input', { class: 'input', name: 'label', value: type?.label ?? '', maxLength: 40 })),
+      field('Colour', select(colours, type?.colour ?? '--leave-other', null, { name: 'colour' })),
+      el('div', { class: 'field' },
+        el('label', { class: 'checkbox-label' },
+          el('input', { type: 'checkbox', name: 'deductsAllowance', checked: type?.deductsAllowance ?? false }),
+          'Deducts from the annual leave allowance'),
+        el('p', { class: 'field-hint' },
+          'Leave this off for sick leave, unpaid leave and TOIL so they are recorded '
+          + 'without eating into the 23 days.')),
+    );
+
+    const submit = () => {
+      const values = readForm(form);
+      if (showErrors(form, values.label.trim() ? [] : ['Enter a name for the leave type.'])) return;
+
+      update((doc) => {
+        if (isNew) {
+          const id = values.label.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+            || `type-${doc.settings.leaveTypes.length + 1}`;
+          const unique = doc.settings.leaveTypes.some((candidate) => candidate.id === id) ? `${id}-2` : id;
+          doc.settings.leaveTypes.push({
+            id: unique,
+            label: values.label.trim(),
+            colour: values.colour,
+            deductsAllowance: values.deductsAllowance,
+          });
+        } else {
+          const target = doc.settings.leaveTypes.find((candidate) => candidate.id === type.id);
+          target.label = values.label.trim();
+          target.colour = values.colour;
+          target.deductsAllowance = values.deductsAllowance;
+        }
+      }, { message: isNew ? 'Leave type added.' : 'Leave type saved.' });
+
+      handle.close();
+    };
+
+    const handle = modal(isNew ? 'Add leave type' : `Edit ${type.label}`, form, {
+      actions: [
+        button('Cancel', () => handle.close(), { variant: 'ghost' }),
+        button(isNew ? 'Add' : 'Save', submit, { variant: 'primary' }),
+      ],
+    });
+  };
+
+  return section(
+    'Leave types',
+    [button('Add type', () => openTypeDialog(null), { variant: 'primary' })],
+    table(
+      [
+        {
+          header: 'Type',
+          cell: (type) => el('span', {},
+            el('span', { class: 'swatch', style: { background: `var(${type.colour})` } }), type.label),
+        },
+        {
+          header: 'Uses allowance',
+          cell: (type) => (type.deductsAllowance
+            ? el('span', { class: 'strong' }, 'Yes')
+            : el('span', { class: 'muted' }, 'No')),
+        },
+        {
+          header: 'In use',
+          align: 'right',
+          cell: (type) => {
+            const count = state.doc.bookings.filter((booking) => booking.typeId === type.id).length;
+            return el('span', { class: count ? 'num' : 'num faint' }, String(count));
+          },
+        },
+        {
+          header: '',
+          align: 'right',
+          cell: (type) => el(
+            'div', { class: 'row-actions' },
+            button('Edit', () => openTypeDialog(type), { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+            button('Delete', async () => {
+              const count = state.doc.bookings.filter((booking) => booking.typeId === type.id).length;
+              if (state.doc.settings.leaveTypes.length === 1) {
+                toast('There has to be at least one leave type.', 'warn');
+                return;
+              }
+              const ok = await confirmDialog(
+                `Delete "${type.label}"?`,
+                count
+                  ? `${count} ${count === 1 ? 'booking uses' : 'bookings use'} this type and will be `
+                    + `moved to "${state.doc.settings.leaveTypes.find((t) => t.id !== type.id).label}".`
+                  : 'This cannot be undone.',
+                { confirmLabel: 'Delete', danger: true },
+              );
+              if (!ok) return;
+              update((doc) => {
+                const fallback = doc.settings.leaveTypes.find((candidate) => candidate.id !== type.id).id;
+                doc.settings.leaveTypes = doc.settings.leaveTypes.filter((candidate) => candidate.id !== type.id);
+                for (const booking of doc.bookings) {
+                  if (booking.typeId === type.id) booking.typeId = fallback;
+                }
+              }, { message: 'Leave type deleted.', tone: 'warn' });
+            }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+          ),
+        },
+      ],
+      settings.leaveTypes,
+      { rowKey: (type) => type.id },
+    ),
+  );
+}
+
+/* ---------------------------------------------------------- bank holidays -------- */
+
+function holidaysPanel(state) {
+  const { doc, year } = state;
+  const { settings } = doc;
+  const holidays = holidaysForYear(year, settings.holidayOverrides);
+  const removed = settings.holidayOverrides.removed.filter((date) => date.startsWith(String(year)));
+
+  const openAddDialog = () => {
+    const form = el(
+      'div', {},
+      field('Date', el('input', { class: 'input', name: 'date', type: 'date', value: `${year}-01-01` })),
+      field('Name', el('input', { class: 'input', name: 'name', value: '', maxLength: 60 }),
+        'For example a company shutdown day, or a one-off holiday like a coronation.'),
+    );
+
+    const submit = () => {
+      const values = readForm(form);
+      const errors = [];
+      if (!isIsoDate(values.date)) errors.push('Choose a date.');
+      if (!values.name.trim()) errors.push('Enter a name.');
+      if (showErrors(form, errors)) return;
+
+      update((doc) => {
+        doc.settings.holidayOverrides.removed = doc.settings.holidayOverrides.removed
+          .filter((date) => date !== values.date);
+        doc.settings.holidayOverrides.added.push({ date: values.date, name: values.name.trim() });
+      }, { message: 'Holiday added. It will no longer be deducted from anyone’s allowance.' });
+
+      handle.close();
+    };
+
+    const handle = modal('Add a holiday', form, {
+      actions: [
+        button('Cancel', () => handle.close(), { variant: 'ghost' }),
+        button('Add', submit, { variant: 'primary' }),
+      ],
+    });
+  };
+
+  return section(
+    `Bank holidays in ${year}`,
+    [button('Add a holiday', openAddDialog, { variant: 'primary' })],
+    el('p', { class: 'panel-note' },
+      'England & Wales dates, worked out automatically including weekend substitutions. '
+      + 'Nobody’s allowance is deducted for these days. Remove one if the business '
+      + 'works through it.'),
+
+    el('ul', { class: 'holiday-list' }, holidays.map((holiday) => el(
+      'li', {},
+      el('span', { class: 'holiday-date' }, formatShort(holiday.date)),
+      el('span', { class: 'holiday-name' }, holiday.name),
+      holiday.custom && el('span', { class: 'pill pill-neutral' }, 'added'),
+      button(holiday.custom ? 'Remove' : 'Not a holiday here', () => {
+        update((doc) => {
+          const overrides = doc.settings.holidayOverrides;
+          overrides.added = overrides.added.filter((candidate) => candidate.date !== holiday.date);
+          if (!holiday.custom) overrides.removed.push(holiday.date);
+        }, { message: 'Holiday removed. It now counts as a normal working day.', tone: 'warn' });
+      }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+    ))),
+
+    removed.length > 0 && el(
+      'div', { style: { marginTop: '0.9rem' } },
+      el('p', { class: 'small muted' }, 'Removed, so treated as ordinary working days:'),
+      el('ul', { class: 'holiday-list' }, removed.map((date) => el(
+        'li', {},
+        el('span', { class: 'holiday-date' }, formatShort(date)),
+        el('span', { class: 'holiday-name faint' }, 'counts as a working day'),
+        button('Restore', () => {
+          update((doc) => {
+            doc.settings.holidayOverrides.removed = doc.settings.holidayOverrides.removed
+              .filter((candidate) => candidate !== date);
+          }, { message: 'Holiday restored.' });
+        }, { variant: 'ghost', class: 'btn btn-ghost btn-sm' }),
+      ))),
+    ),
+  );
+}
+
+/* ---------------------------------------------------------------- export -------- */
+
+function exportPanel(state) {
+  const { doc, year, holidays, today } = state;
+  const staff = activeStaff(doc);
+  const { start: yearStart, end: yearEnd } = leaveYearRange(year, doc.settings);
+  const inYear = doc.bookings.filter((booking) => booking.end >= yearStart && booking.start <= yearEnd);
+
+  const openIcsDialog = () => {
+    const scope = select(
+      [{ value: '', label: 'Everyone' }, ...staff.map((person) => ({ value: person.id, label: person.name }))],
+      '', null, { name: 'staffId' },
+    );
+    const summary = el('p', { class: 'small muted' });
+
+    const refresh = () => {
+      const chosen = scope.value ? inYear.filter((booking) => booking.staffId === scope.value) : inYear;
+      summary.textContent = describeIcs(chosen, new Map(doc.staff.map((p) => [p.id, p])));
+    };
+    scope.addEventListener('change', refresh);
+
+    const form = el(
+      'div', {},
+      el('p', {}, 'Creates a calendar file you can import into Outlook or Google Calendar. '
+        + 'It is a snapshot — later changes here will not update the calendar.'),
+      field('Who to include', scope),
+      summary,
+    );
+    refresh();
+
+    const handle = modal('Export to calendar', form, {
+      actions: [
+        button('Cancel', () => handle.close(), { variant: 'ghost' }),
+        button('Download .ics', () => {
+          const chosen = scope.value ? inYear.filter((booking) => booking.staffId === scope.value) : inYear;
+          if (!chosen.length) {
+            toast('There is nothing to export for that selection.', 'warn');
+            return;
+          }
+          const person = doc.staff.find((candidate) => candidate.id === scope.value);
+          const text = buildIcs(chosen, {
+            staffById: new Map(doc.staff.map((p) => [p.id, p])),
+            leaveTypes: doc.settings.leaveTypes,
+            calendarName: person ? `${person.name} — leave ${year}` : `${doc.settings.companyName} leave ${year}`,
+          });
+          downloadText(
+            `arrow-leave-${person ? person.name.toLowerCase().replace(/\s+/g, '-') : 'all'}-${year}.ics`,
+            text,
+            'text/calendar',
+          );
+          toast('Calendar file downloaded.');
+          handle.close();
+        }, { variant: 'primary' }),
+      ],
+    });
+  };
+
+  return section(
+    'Export',
+    null,
+    el('p', { class: 'panel-note' }, `Exports cover ${year} using the figures currently on screen.`),
+    el(
+      'div', { class: 'panel-actions', style: { marginLeft: '0' } },
+      button('Balances (CSV)', () => {
+        downloadText(
+          `arrow-balances-${year}.csv`,
+          balancesCsv(staff, year, doc.bookings, doc.settings, holidays, today),
+          'text/csv',
+        );
+        toast('Balances exported.');
+      }),
+      button('Bookings (CSV)', () => {
+        downloadText(
+          `arrow-bookings-${year}.csv`,
+          bookingsCsv(doc.bookings, doc.staff, doc.settings, holidays, { yearStart, yearEnd }),
+          'text/csv',
+        );
+        toast('Bookings exported.');
+      }),
+      button('Day-by-day (CSV)', () => {
+        downloadText(
+          `arrow-leave-days-${year}.csv`,
+          daysCsv(doc.bookings, doc.staff, doc.settings, holidays, { yearStart, yearEnd }),
+          'text/csv',
+        );
+        toast('Day-by-day export downloaded.');
+      }),
+      button('Calendar (.ics)', openIcsDialog),
+    ),
+  );
+}
+
+/* ---------------------------------------------------------------- backup -------- */
+
+function backupPanel(state) {
+  const { doc } = state;
+
+  const fileInput = el('input', {
+    class: 'input', type: 'file', accept: 'application/json,.json', style: { display: 'none' },
+  });
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    fileInput.value = '';
+
+    const result = importJson(text);
+    if (!result.ok) {
+      toast(result.error, 'danger');
+      return;
+    }
+    const ok = await confirmDialog(
+      'Restore this backup?',
+      `The file contains ${result.staffCount} staff and ${result.bookingCount} bookings. `
+      + 'Everything currently in the tracker will be replaced. This cannot be undone, so export '
+      + 'the current data first if you might need it.',
+      { confirmLabel: 'Replace everything', danger: true },
+    );
+    if (!ok) return;
+
+    update((doc) => {
+      doc.settings = result.doc.settings;
+      doc.staff = result.doc.staff;
+      doc.bookings = result.doc.bookings;
+    }, { message: 'Backup restored.' });
+  });
+
+  return section(
+    'Backup and restore',
+    null,
+    el('p', { class: 'panel-note' },
+      'Everything is stored in this browser only. Clearing site data, switching browser or '
+      + 'using a different computer means the tracker will look empty. Export a backup '
+      + 'regularly and keep it somewhere safe — that file is the only copy.'),
+
+    el(
+      'div', { class: 'panel-actions', style: { marginLeft: '0' } },
+      button('Export backup', () => {
+        downloadText(backupFilename(), exportJson(doc));
+        toast('Backup downloaded.');
+      }, { variant: 'primary' }),
+      button('Restore from backup', () => fileInput.click()),
+      fileInput,
+      button('Start again', async () => {
+        const ok = await confirmDialog(
+          'Delete everything and start again?',
+          'All staff and all bookings will be deleted and the tracker reset to the five original '
+          + 'staff on the default allowance. Export a backup first if there is anything worth keeping.',
+          { confirmLabel: 'Delete everything', danger: true },
+        );
+        if (!ok) return;
+        update((doc) => {
+          const fresh = seedDocument(state.year);
+          doc.settings = fresh.settings;
+          doc.staff = fresh.staff;
+          doc.bookings = fresh.bookings;
+        }, { message: 'Tracker reset.', tone: 'warn' });
+      }, { variant: 'danger' }),
+    ),
+
+    el('p', { class: 'small muted', style: { marginTop: '0.75rem' } },
+      `Currently holding ${doc.staff.length} staff and ${doc.bookings.length} bookings.`),
+  );
+}
+
+function renderSettings(state) {
+  return el(
+    'div', {},
+    backupPanel(state),
+    exportPanel(state),
+    policyPanel(state),
+    leaveTypesPanel(state),
+    holidaysPanel(state),
+  );
+}
+
+/* ---- src/ui/app.js ---- */
+/**
+ * App shell: holds the single source of truth, routes between screens, and saves after
+ * every change. Screens are pure render functions given `state` — they never reach into
+ * storage themselves, so there is exactly one place where data is written.
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+const VIEWS = [
+  { id: 'dashboard', label: 'Dashboard', render: renderDashboard },
+  { id: 'wallchart', label: 'Wallchart', render: renderWallchart },
+  { id: 'bookings', label: 'Leave', render: renderBookings },
+  { id: 'staff', label: 'Staff', render: renderStaff },
+  { id: 'settings', label: 'Settings', render: renderSettings },
+];
+
+const loaded = load();
+const now = today();
+
+/**
+ * The whole application state. `holidays` is derived from settings and recomputed on
+ * save so that editing a bank holiday override immediately affects every calculation.
+ */
+const state = {
+  doc: loaded.doc,
+  view: 'dashboard',
+  year: Number(now.slice(0, 4)),
+  month: Number(now.slice(5, 7)),
+  today: now,
+  holidays: new Map(),
+  filters: { staffId: '', typeId: '', search: '' },
+};
+
+/** Recompute the bank holiday lookup for every year the data touches, plus neighbours. */
+function refreshHolidays() {
+  const years = new Set(knownYears(state.doc, state.year));
+  years.add(state.year - 1);
+  years.add(state.year + 1);
+  state.holidays = holidayMap([...years], state.doc.settings.holidayOverrides);
+}
+
+/** Apply a change to the document, persist it, and re-render. */
+function update(mutator, { message = null, tone = 'success' } = {}) {
+  mutator(state.doc);
+  refreshHolidays();
+  const result = save(state.doc);
+  if (!result.ok) {
+    toast(`Could not save: ${result.error}. Export a backup before making more changes.`, 'danger');
+  } else if (message) {
+    toast(message, tone);
+  }
+  render();
+}
+
+/** Change view state that is not part of the saved document (tabs, filters, month). */
+function setView(changes) {
+  Object.assign(state, changes);
+  if (changes.year !== undefined) refreshHolidays();
+  render();
+}
+
+function go(viewId) {
+  setView({ view: viewId });
+  document.getElementById('view')?.focus();
+}
+
+function renderNav() {
+  const nav = clear(document.getElementById('nav'));
+  for (const view of VIEWS) {
+    nav.append(el(
+      'button',
+      {
+        class: 'nav-tab',
+        type: 'button',
+        'aria-current': state.view === view.id ? 'page' : null,
+        onclick: () => go(view.id),
+      },
+      view.label,
+    ));
+  }
+}
+
+function renderYearPicker() {
+  const host = clear(document.getElementById('year-select-host'));
+  const years = knownYears(state.doc, Number(state.today.slice(0, 4)));
+  if (!years.includes(state.year)) years.push(state.year);
+  years.sort((a, b) => a - b);
+
+  host.append(select(
+    years.map((year) => ({ value: String(year), label: String(year) })),
+    String(state.year),
+    (value) => setView({ year: Number(value) }),
+    { id: 'year-select' },
+  ));
+}
+
+function renderFooter() {
+  const footer = document.getElementById('footer-note');
+  const { companyName, companyLocation } = state.doc.settings;
+  footer.textContent = `${companyName} — ${companyLocation}. `
+    + 'Data is stored in this browser only; export a backup from Settings to keep a copy.';
+}
+
+function render() {
+  document.getElementById('company-name').textContent = state.doc.settings.companyName;
+  document.title = `Annual Leave Tracker — ${state.doc.settings.companyName}`;
+
+  renderNav();
+  renderYearPicker();
+  renderFooter();
+
+  const main = clear(document.getElementById('view'));
+
+  if (isEphemeral()) {
+    main.append(el(
+      'div', { class: 'banner banner-danger' },
+      'This browser is blocking local storage, so nothing entered here will be saved. '
+      + 'Check that the page is being served over http:// rather than opened as a file, '
+      + 'and that private browsing is off.',
+    ));
+  }
+
+  const view = VIEWS.find((candidate) => candidate.id === state.view) ?? VIEWS[0];
+  main.append(view.render(state));
+}
+
+refreshHolidays();
+render();
+
+if (loaded.recovered) {
+  toast('Saved data could not be read, so the tracker has been reset. Restore a backup from Settings.', 'danger');
+} else if (loaded.seeded) {
+  toast('Set up with the five staff on 23 days each. Adjust anything in Staff or Settings.', 'success');
+}
+  </script>
+</body>
+</html>

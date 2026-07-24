@@ -1,0 +1,141 @@
+/* ==========================================================================
+   BRAND THEME — this is the only file you need to edit to re-skin the tracker.
+   ==========================================================================
+
+   Every colour, font and radius in the app comes from a variable defined here.
+   No other stylesheet contains a raw colour value, so changing the palette below
+   changes the whole app consistently.
+
+   TO APPLY THE ARROW MOTOR COMPANY BRANDING:
+
+   1. Replace the three brand colours under "Brand palette" with Arrow's hex codes.
+      --brand-primary is used for the header, primary buttons, links and the active
+      nav tab, so it should be the main brand colour. --brand-accent is used sparingly
+      for highlights. If the primary colour is light, set --brand-on-primary to a dark
+      value so text stays readable on top of it.
+
+   2. Drop the logo into assets/logo.svg (or logo.png and update the src in index.html).
+      It is displayed at 40px tall; a wide landscape logo works best. If the file is
+      missing the app falls back to showing the company name as text, so nothing breaks.
+
+   3. Optionally set --font-sans if the brand uses a specific typeface. Web fonts are
+      not loaded from a CDN, so either self-host the font file in assets/ or pick from
+      fonts already on the machine.
+
+   The current values are a deliberately neutral slate-and-blue set chosen not to clash
+   with whatever the real colours turn out to be.
+   ========================================================================== */
+
+:root {
+  /* --- Brand palette ------------------------------------------------------ */
+  --brand-primary: #1f3a5f;
+  --brand-primary-hover: #2c4f7c;
+  --brand-on-primary: #ffffff;
+  --brand-accent: #c8102e;
+  --brand-accent-hover: #a50d26;
+
+  /* --- Typography --------------------------------------------------------- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* --- Neutrals and surfaces ---------------------------------------------- */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f5;
+  --surface-hover: #f7f9fc;
+  --border: #d8dee7;
+  --border-strong: #b6c0ce;
+  --ink: #16202e;
+  --ink-muted: #5a6779;
+  --ink-faint: #8794a5;
+
+  /* --- Status ------------------------------------------------------------- */
+  --ok: #17743f;
+  --ok-bg: #e6f4ec;
+  --warn: #8a5a00;
+  --warn-bg: #fdf3e0;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+
+  /* --- Leave type colours ------------------------------------------------- */
+  /* Chosen to stay distinguishable for the most common forms of colour blindness:
+     blue / amber / grey / teal / purple rather than a red-green pairing. */
+  --leave-annual: #2f6fb5;
+  --leave-annual-soft: #dcebf9;
+  --leave-sick: #c2792a;
+  --leave-sick-soft: #fbeedb;
+  --leave-unpaid: #6b7280;
+  --leave-unpaid-soft: #e8eaee;
+  --leave-toil: #2a8a80;
+  --leave-toil-soft: #ddf0ee;
+  --leave-other: #7c5cbf;
+  --leave-other-soft: #eae3f8;
+
+  /* --- Calendar shading --------------------------------------------------- */
+  --weekend-bg: #eceff4;
+  --holiday-bg: #fdf3e0;
+  --holiday-ink: #8a5a00;
+  --today-outline: var(--brand-accent);
+
+  /* --- Shape and depth ---------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgb(16 32 46 / 8%);
+  --shadow: 0 2px 8px rgb(16 32 46 / 10%);
+  --shadow-lg: 0 12px 32px rgb(16 32 46 / 18%);
+  --focus-ring: 0 0 0 3px rgb(47 111 181 / 40%);
+}
+
+/* Dark mode is derived from the same variable names, so it re-skins along with
+   everything else. Only the neutrals and soft fills change; the brand colours are
+   lightened slightly so they stay legible on a dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-primary: #2c4f7c;
+    --brand-primary-hover: #37628f;
+    --brand-accent: #e8536c;
+    --brand-accent-hover: #f2708a;
+
+    --bg: #11161d;
+    --surface: #1a212b;
+    --surface-sunken: #222b37;
+    --surface-hover: #232d3a;
+    --border: #2f3a49;
+    --border-strong: #44526580;
+    --ink: #e7ecf3;
+    --ink-muted: #a3b0c2;
+    --ink-faint: #7a8798;
+
+    --ok: #5cc98b;
+    --ok-bg: #16311f;
+    --warn: #e3b25c;
+    --warn-bg: #33280f;
+    --danger: #f08279;
+    --danger-bg: #3a1b18;
+
+    --leave-annual: #5b9bdd;
+    --leave-annual-soft: #1c2f44;
+    --leave-sick: #dda45c;
+    --leave-sick-soft: #3a2c15;
+    --leave-unpaid: #97a2b3;
+    --leave-unpaid-soft: #2a313b;
+    --leave-toil: #4fb5aa;
+    --leave-toil-soft: #12332f;
+    --leave-other: #a58ee0;
+    --leave-other-soft: #2a2340;
+
+    --weekend-bg: #1f2732;
+    --holiday-bg: #33280f;
+    --holiday-ink: #e3b25c;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow: 0 2px 8px rgb(0 0 0 / 45%);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 55%);
+  }
+}

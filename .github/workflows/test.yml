@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # No dependencies to install: the tests use Node's built-in runner.
+      - name: Run tests
+        run: npm test
+
+      # Catches a single-file build that would be broken at runtime — a duplicate
+      # top-level name or an unresolvable aliased import fails the build.
+      - name: Check the standalone build
+        run: npm run build
+
+      # holiday-tracker.html is committed so it can be downloaded and used directly.
+      # Fail if it no longer matches the source it was built from.
+      - name: Check the committed standalone file is up to date
+        run: |
+          if ! git diff --quiet -- holiday-tracker.html; then
+            echo "holiday-tracker.html is out of date. Run 'npm run build' and commit the result."
+            git diff --stat -- holiday-tracker.html
+            exit 1
+          fi
