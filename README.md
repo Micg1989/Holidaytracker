@@ -28,40 +28,50 @@ All of these are editable in Settings.
 
 ## Getting to it
 
-**Download this one file and open it:**
+**https://micg1989.github.io/Holidaytracker/**
 
-<https://github.com/Micg1989/Holidaytracker/raw/main/holiday-tracker.html>
+Open that on a computer, a phone or a tablet. It is a normal web page, so it works
+everywhere and needs no install. On an iPhone you can add it to the Home Screen from
+Safari's Share menu and it will open like an app.
 
-That is the entire app — every stylesheet, script and image inlined into a single file.
-Save it somewhere sensible and double-click it. No install, no server, no internet
-connection needed once it is on disk. If the repository is private you will need to be
-signed in to GitHub for that link to work, which it will be in your own browser.
+### One-time setup
 
-Two things to get right before you start putting real leave into it:
+The site only appears once GitHub Pages is switched on, which has to be done by hand:
 
-- **Use Chrome or Edge.** Saving has been verified in Chromium from a local file. Safari
-  is stricter about storage on `file://` pages and may not keep anything. Test it once:
-  add a booking, close the browser completely, open the file again and check the booking
-  is still there. If storage is blocked the app says so in a red banner across the top,
-  so you will not lose a month of entries quietly — but check anyway.
-- **Keep the file in one fixed place.** Browser storage is tied to the file's location, so
-  moving it or downloading a fresh copy elsewhere can look like an empty tracker with all
-  your records gone. Pick a home for it — your desktop, or one folder on the shared
-  drive — and leave it there. To move it later, export a backup from Settings first and
-  restore it into the new copy.
+**Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder: `/ (root)`
+→ Save.** The first build takes a minute or two.
 
-### The other two ways, if you ever want them
+> **The repository is public on purpose.** GitHub Pages needs a public repository on a
+> free account, so making it private will take the site offline. What is visible is the
+> code, the five staff names and the leave policy — never any actual leave, which lives
+> only in the browser.
 
-**Run it from the source** — `npm run serve`, then open <http://localhost:8000>. Node 18
-or newer, no packages to install. `npm run build` regenerates `holiday-tracker.html`
-after any change.
+### ⚠️ Each device keeps its own separate records
 
-**Publish it to GitHub Pages** — gives you a URL reachable from any computer or phone
-instead of a file on one machine. In the repository settings under Pages, choose "Deploy
-from a branch" and pick `main` at the root; it would then be at
-`https://micg1989.github.io/Holidaytracker/`. This needs the repository to be public on a
-free account. Note that the Pages copy and the downloaded file each keep their own
-separate records, so treat one of them as the real one.
+There is no server, so nothing syncs. The phone, the office PC and the downloaded file
+below each hold a completely independent set of data. Book someone's holiday on your
+phone and it will **not** appear on the computer.
+
+**Pick one device as the real record and enter leave only there.** Use the JSON backup in
+Settings — export from one, import into the other — if you ever need to move data across.
+Everything else about this design is fine for one person tracking a small team; this is
+the one part that will bite if it is ignored.
+
+### Other ways to run it
+
+**The single file, for offline use** —
+<https://github.com/Micg1989/Holidaytracker/raw/main/holiday-tracker.html> is the whole
+app inlined into one file. Download it, double-click, no internet needed.
+
+- **Use Chrome or Edge.** Verified saving from a local file in Chromium.
+- **It does not work on iPhone or iPad.** iOS will not properly open a local HTML file,
+  and Safari blocks storage on `file://` pages so nothing would save. Use the web address
+  above on iOS.
+- **Keep it in one fixed place.** Storage is tied to the file's location, so moving it or
+  downloading a fresh copy elsewhere looks like an empty tracker.
+
+**From the source** — `npm run serve`, then <http://localhost:8000>. Node 18 or newer, no
+packages to install. `npm run build` regenerates `holiday-tracker.html` after a change.
 
 Opening `index.html` by double-clicking will *not* work — browsers block JavaScript
 modules loaded from `file://`. That is precisely what the single-file build exists for.
