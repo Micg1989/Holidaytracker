@@ -6,7 +6,7 @@
   <title>Annual Leave Tracker — Arrow Motor Company</title>
   <meta name="description" content="Annual leave tracker for Arrow Motor Company.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
   <!-- theme.css must load first: styles.css consumes the variables it defines. -->
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/styles.css">
@@ -15,9 +15,16 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <!-- Swap assets/logo.svg for the real logo; onerror falls back to text. -->
-        <img class="brand-logo" src="assets/logo.svg" alt=""
-             onerror="this.style.display='none'">
+        <!--
+          The wordmark's greys disappear against a dark header, so a lightened variant
+          is swapped in for dark mode. To change the logo, replace both files.
+          onerror hides the image so the text beside it stands in on its own.
+        -->
+        <picture>
+          <source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="brand-logo" src="assets/logo.png" alt="Arrow Motor Company"
+               width="500" height="149" onerror="this.style.display='none'">
+        </picture>
         <div class="brand-text">
           <div class="brand-name" id="company-name">Arrow Motor Company</div>
           <div class="brand-sub">Annual leave tracker</div>

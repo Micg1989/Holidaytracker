@@ -91,20 +91,35 @@ proper server, which is a bigger piece of work.
 - **Calendar (.ics)** — import into Outlook or Google Calendar, for everyone or one
   person. It is a snapshot, not a live feed; later changes here will not update it.
 
-## Applying the Arrow branding
+## Branding
 
-The tracker currently uses a neutral slate-and-blue theme. To apply the real branding:
+The tracker uses Arrow Motor Company's own colours, taken from the company's printed
+reference guides:
 
-1. Edit `assets/theme.css`. Every colour in the app comes from the variables at the top
-   of that file, and no other stylesheet contains a raw colour value — so changing
-   `--brand-primary` and `--brand-accent` re-skins the whole thing consistently. The file
-   has instructions at the top.
-2. Replace `assets/logo.svg` with the real logo. It is shown 40px tall, so a wide
-   landscape version works best. A `.png` works too — update the `src` in `index.html`.
-   If the file is missing, the app falls back to the company name in text.
-3. Run `npm run build` again if you use the single-file version.
+| | |
+| --- | --- |
+| Arrow red | `#CC050A` — primary buttons, the rule under the header, the active tab, panel accents |
+| Charcoal | `#3F3F3F` — table header bands, echoing the section bars in the printed guides |
 
-Dark mode is derived from the same variables and will follow along.
+The header is a light surface with a red rule beneath it, matching how the logo is set on
+company documents.
+
+**The leave-type colours are deliberately not brand colours.** Blue, amber, grey, teal
+and purple are a *data* palette: on the wallchart their whole job is separating five
+categories at a glance, including for the most common forms of colour blindness. Five
+shades of red would look more on-brand and read as mush.
+
+### Changing it
+
+- **Colours** — edit `assets/theme.css`. It is the only file containing colour values;
+  every other stylesheet references its variables, so a change there re-skins the whole
+  app, dark mode included. The file documents each group.
+- **Logo** — replace `assets/logo.png` **and** `assets/logo-dark.png`. Two files are
+  needed because the wordmark's greys vanish against the dark header, so the dark variant
+  has them lifted towards white; the browser picks between them automatically. They are
+  displayed 40px tall, so a wide landscape version works best. If the files are missing
+  the app falls back to the company name in text. `assets/favicon.png` is the tab icon.
+- Run `npm run build` again afterwards if you use the single-file version.
 
 ## Development
 

@@ -23,10 +23,12 @@ p:last-child { margin-bottom: 0; }
 
 /* --- App shell ----------------------------------------------------------- */
 
+/* The logo is dark artwork on transparency, so the header is a light surface with a red
+   rule beneath — the same arrangement Arrow uses on its printed guides. */
 .app-header {
-  background: var(--brand-primary);
-  color: var(--brand-on-primary);
-  box-shadow: var(--shadow-sm);
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border-bottom: var(--header-rule-width) solid var(--header-rule);
 }
 
 .header-inner {
@@ -39,16 +41,22 @@ p:last-child { margin-bottom: 0; }
   flex-wrap: wrap;
 }
 
-.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-.brand-logo { height: 40px; width: auto; max-width: 200px; display: block; }
-.brand-text { min-width: 0; }
-.brand-name { font-size: var(--text-lg); font-weight: 650; letter-spacing: -0.01em; }
-.brand-sub { font-size: var(--text-xs); opacity: 0.75; }
+.brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.brand-logo { height: 40px; width: auto; max-width: 210px; display: block; }
+.brand-text {
+  min-width: 0;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border);
+}
+/* The logo already says "Arrow Motor Company", so this is a quiet label beside it
+   rather than a second wordmark competing with the first. */
+.brand-name { font-size: var(--text-sm); font-weight: 600; color: var(--header-ink); }
+.brand-sub { font-size: var(--text-xs); color: var(--header-ink-muted); }
 
 .header-spacer { flex: 1 1 auto; }
 
 .year-picker { display: flex; align-items: center; gap: 0.5rem; }
-.year-picker label { font-size: var(--text-sm); opacity: 0.85; }
+.year-picker label { font-size: var(--text-sm); color: var(--header-ink-muted); font-weight: 550; }
 
 .app-nav {
   background: var(--surface);
@@ -112,7 +120,23 @@ p:last-child { margin-bottom: 0; }
   flex-wrap: wrap;
   margin-bottom: 0.9rem;
 }
-.panel-title { font-size: var(--text-lg); font-weight: 650; }
+/* A short red tab before the heading — a restrained nod to the red rules and accent
+   bars in Arrow's printed material, without turning every panel into a block of red. */
+.panel-title {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.panel-title::before {
+  content: '';
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: var(--brand-primary);
+  flex: none;
+}
 .panel-actions { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
 .panel-note { color: var(--ink-muted); font-size: var(--text-sm); margin-bottom: 0.9rem; }
@@ -151,12 +175,14 @@ p:last-child { margin-bottom: 0; }
 
 .btn-sm { padding: 0.25rem 0.5rem; font-size: var(--text-xs); }
 
-.app-header .btn {
-  background: rgb(255 255 255 / 12%);
-  border-color: rgb(255 255 255 / 25%);
-  color: var(--brand-on-primary);
+/* The header is a light surface, so its controls are ordinary bordered controls. */
+.app-header .btn,
+.app-header .input {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--header-ink);
 }
-.app-header .btn:hover { background: rgb(255 255 255 / 22%); }
+.app-header .btn:hover { background: var(--surface-hover); }
 
 /* --- Forms --------------------------------------------------------------- */
 
@@ -219,12 +245,14 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
+/* Charcoal header bands, matching the section bars in Arrow's printed guides. */
 .table th {
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  background: var(--surface-sunken);
+  color: var(--bar-ink);
+  background: var(--bar-bg);
+  border-bottom: 0;
   white-space: nowrap;
   position: sticky;
   top: 0;
@@ -349,7 +377,17 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 .wallchart thead th.is-weekend, .wallchart td.is-weekend { background: var(--weekend-bg); }
 .wallchart thead th.is-holiday, .wallchart td.is-holiday { background: var(--holiday-bg); }
 .wallchart thead th.is-holiday .wc-dom { color: var(--holiday-ink); }
-.wallchart td.is-today, .wallchart thead th.is-today { box-shadow: inset 0 0 0 2px var(--today-outline); }
+/* Today is marked as one continuous channel down the column. Boxing every cell
+   individually stacks up into something that reads as an error rather than a marker. */
+.wallchart thead th.is-today {
+  box-shadow: inset 2px 0 0 var(--today-outline), inset -2px 0 0 var(--today-outline),
+              inset 0 2px 0 var(--today-outline);
+}
+.wallchart td.is-today {
+  box-shadow: inset 2px 0 0 var(--today-outline), inset -2px 0 0 var(--today-outline);
+}
+.wallchart tbody tr:last-child td.is-today { box-shadow: inset 2px 0 0 var(--today-outline),
+  inset -2px 0 0 var(--today-outline), inset 0 -2px 0 var(--today-outline); }
 
 .wc-mark { display: block; width: 100%; height: 1.9rem; }
 .wc-mark.is-half-am { background: linear-gradient(to bottom, currentColor 50%, transparent 50%); }
@@ -475,7 +513,8 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 @media print {
   .app-nav, .panel-actions, .app-footer, .toast-host, .row-actions, .no-print { display: none !important; }
   body { background: #fff; }
-  .app-header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  /* Keep the brand rule on printed copies — they go on the wall. */
+  .app-header { background: #fff; color: #000; }
   .panel { border: 0; box-shadow: none; padding: 0; margin-bottom: 1rem; break-inside: avoid; }
   .wallchart-scroll { overflow: visible; border: 0; }
   .wallchart { font-size: 8pt; }

@@ -9,7 +9,7 @@
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const ENTRY = join(root, 'src/ui/app.js');
@@ -139,28 +139,53 @@ const script = stripped
   .map((module) => `/* ---- ${relative(root, module.path)} ---- */\n${module.code.trim()}`)
   .join('\n\n');
 
-const [theme, styles, logo, indexHtml] = await Promise.all([
-  readFile(join(root, 'assets/theme.css'), 'utf8'),
-  readFile(join(root, 'assets/styles.css'), 'utf8'),
-  readFile(join(root, 'assets/logo.svg'), 'utf8'),
-  readFile(join(root, 'index.html'), 'utf8'),
-]);
+const MIME_TYPES = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+};
 
-const logoDataUri = `data:image/svg+xml;base64,${Buffer.from(logo, 'utf8').toString('base64')}`;
+/** Read an asset and return it as a data: URI. */
+async function dataUri(relativePath) {
+  const extension = extname(relativePath).toLowerCase();
+  const mime = MIME_TYPES[extension];
+  if (!mime) throw new Error(`No MIME type known for ${relativePath}. Add it to MIME_TYPES.`);
+  const bytes = await readFile(join(root, relativePath));
+  return `data:${mime};base64,${bytes.toString('base64')}`;
+}
 
-const html = indexHtml
-  .replace(
-    /  <link rel="icon"[\s\S]*?<link rel="stylesheet" href="assets\/styles\.css">/,
-    `  <link rel="icon" href="${logoDataUri}" type="image/svg+xml">\n  <style>\n${theme}\n${styles}\n  </style>`,
-  )
-  .replace(/src="assets\/logo\.svg"/, `src="${logoDataUri}"`)
-  .replace(
-    /  <script type="module" src="src\/ui\/app\.js"><\/script>/,
-    `  <script>\n${script}\n  </script>`,
-  );
+let html = await readFile(join(root, 'index.html'), 'utf8');
+
+// Stylesheets become one inline <style>, in the order they were linked — theme.css has
+// to come first because styles.css consumes its variables.
+const stylesheets = [...html.matchAll(/[ \t]*<link\s+rel="stylesheet"\s+href="([^"]+)"\s*\/?>\n?/g)];
+const css = await Promise.all(stylesheets.map(([, href]) => readFile(join(root, href), 'utf8')));
+html = html.replace(stylesheets[0][0], `  <style>\n${css.join('\n')}\n  </style>\n`);
+for (const [tag] of stylesheets.slice(1)) html = html.replace(tag, '');
+
+// Every remaining href/src/srcset pointing at a file becomes a data: URI. Driving this
+// off the markup rather than a hardcoded list means adding an asset cannot silently
+// leave a broken reference in the single-file build.
+const references = new Set(
+  [...html.matchAll(/(?:href|src|srcset)="(?!data:|#)([^"]+)"/g)]
+    .map((match) => match[1])
+    .filter((value) => value !== 'src/ui/app.js'),
+);
+for (const reference of references) {
+  html = html.replaceAll(`"${reference}"`, `"${await dataUri(reference)}"`);
+}
+
+html = html.replace(
+  /[ \t]*<script type="module" src="src\/ui\/app\.js"><\/script>/,
+  `  <script>\n${script}\n  </script>`,
+);
 
 // Only real attribute references matter; a mention of assets/ in a comment is harmless.
-const leftovers = [...html.matchAll(/(?:href|src)="(?!data:)([^"]*)"/g)]
+const leftovers = [...html.matchAll(/(?:href|src|srcset)="(?!data:)([^"]*)"/g)]
   .map((match) => match[1])
   .filter((value) => !value.startsWith('#'));
 
