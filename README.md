@@ -26,36 +26,45 @@ It runs entirely in the browser. There is no server, no database and nothing to 
 
 All of these are editable in Settings.
 
-## Running it
+## Getting to it
 
-There are three ways, and they all use the same code.
+**Download this one file and open it:**
 
-**Serve it locally** — best while you are on one machine:
+<https://github.com/Micg1989/Holidaytracker/raw/main/holiday-tracker.html>
 
-```
-npm run serve
-```
+That is the entire app — every stylesheet, script and image inlined into a single file.
+Save it somewhere sensible and double-click it. No install, no server, no internet
+connection needed once it is on disk. If the repository is private you will need to be
+signed in to GitHub for that link to work, which it will be in your own browser.
 
-then open <http://localhost:8000>. Node 18 or newer is needed; there are no packages to
-install.
+Two things to get right before you start putting real leave into it:
 
-**Use the single file** — best for a shared drive, or for keeping a copy that works
-offline:
+- **Use Chrome or Edge.** Saving has been verified in Chromium from a local file. Safari
+  is stricter about storage on `file://` pages and may not keep anything. Test it once:
+  add a booking, close the browser completely, open the file again and check the booking
+  is still there. If storage is blocked the app says so in a red banner across the top,
+  so you will not lose a month of entries quietly — but check anyway.
+- **Keep the file in one fixed place.** Browser storage is tied to the file's location, so
+  moving it or downloading a fresh copy elsewhere can look like an empty tracker with all
+  your records gone. Pick a home for it — your desktop, or one folder on the shared
+  drive — and leave it there. To move it later, export a backup from Settings first and
+  restore it into the new copy.
 
-```
-npm run build
-```
+### The other two ways, if you ever want them
 
-produces `holiday-tracker.html`, one self-contained file with everything inlined. Double
-click it, email it, or drop it on the network drive. No server, no internet connection.
+**Run it from the source** — `npm run serve`, then open <http://localhost:8000>. Node 18
+or newer, no packages to install. `npm run build` regenerates `holiday-tracker.html`
+after any change.
 
-**Publish it to GitHub Pages** — best if you want to reach it from any machine. In the
-repository settings, under Pages, choose "Deploy from a branch" and pick `main` at the
-root. The tracker will be at `https://micg1989.github.io/holidaytracker/`.
+**Publish it to GitHub Pages** — gives you a URL reachable from any computer or phone
+instead of a file on one machine. In the repository settings under Pages, choose "Deploy
+from a branch" and pick `main` at the root; it would then be at
+`https://micg1989.github.io/Holidaytracker/`. This needs the repository to be public on a
+free account. Note that the Pages copy and the downloaded file each keep their own
+separate records, so treat one of them as the real one.
 
-Note that opening `index.html` directly by double-clicking will *not* work — browsers
-block JavaScript modules loaded from `file://`. That is exactly what the single-file
-build is for.
+Opening `index.html` by double-clicking will *not* work — browsers block JavaScript
+modules loaded from `file://`. That is precisely what the single-file build exists for.
 
 ## Where the data lives, and how not to lose it
 
